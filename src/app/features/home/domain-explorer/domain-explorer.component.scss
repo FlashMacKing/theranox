@@ -1,0 +1,116 @@
+.explorer {
+  border-top: 1px solid var(--line);
+}
+
+.explorer__layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: start;
+  gap: var(--space-7);
+  margin-top: var(--space-8);
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explorer__preview {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+
+  @media (max-width: 960px) {
+    display: none;
+  }
+}
+
+.index {
+  border-top: 1px solid var(--line);
+}
+
+.index__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 36px 1fr auto 24px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    padding var(--dur) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  &.is-active {
+    padding-left: var(--space-5);
+    background: rgba(var(--accent-rgb), 0.06);
+  }
+
+  &.is-active::before {
+    transform: scaleY(1);
+  }
+
+  &.is-active .index__name {
+    color: var(--text-hi);
+  }
+
+  &.is-active .index__icon,
+  &.is-active .index__arrow {
+    color: var(--accent);
+  }
+
+  &.is-active .index__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 36px 1fr auto;
+
+    .index__code,
+    .index__arrow {
+      display: none;
+    }
+  }
+}
+
+.index__code {
+  font-size: var(--fs-xs);
+  color: var(--text-lo);
+}
+
+.index__icon {
+  color: var(--text-lo);
+  transition: color var(--dur);
+}
+
+.index__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--text);
+  transition: color var(--dur);
+}
+
+.index__count {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  color: var(--text-lo);
+}
+
+.index__arrow {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all var(--dur) var(--ease-out);
+}

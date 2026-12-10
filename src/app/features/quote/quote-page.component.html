@@ -1,0 +1,23 @@
+<tx-page-hero accent="bio" [crumbs]="crumbs()" [eyebrow]="t().quote.eyebrow" [title]="t().quote.title" [lead]="t().quote.lead" />
+
+<section class="section" data-accent="bio">
+  <div class="container">
+    @if (receipt(); as receipt) {
+      <tx-quote-success [receipt]="receipt" (restart)="restart()" />
+    } @else {
+      <div class="layout">
+        <tx-quote-form [submitting]="submitting()" [requireMessage]="requireMessage()" (submitted)="send($event)" />
+
+        <aside class="layout__aside">
+          <tx-quote-basket />
+          <div class="direct">
+            <p class="direct__title">{{ t().quote.direct.title }}</p>
+            <p class="direct__text">{{ t().quote.direct.text }}</p>
+            <a class="direct__link" [href]="'tel:' + company.phoneHref"><tx-icon name="phone" [size]="18" /> {{ company.phone }}</a>
+            <a class="direct__link" [href]="'mailto:' + company.email"><tx-icon name="mail" [size]="18" /> {{ company.email }}</a>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

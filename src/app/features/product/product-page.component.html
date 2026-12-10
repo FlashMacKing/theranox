@@ -1,0 +1,126 @@
+@if (entry(); as entry) {
+  @if (details(); as details) {
+    <section class="intro" [attr.data-accent]="entry.division.accent">
+      <div class="container">
+        <tx-breadcrumb [items]="crumbs()" />
+
+        <div class="intro__grid">
+          <tx-product-gallery class="intro__gallery" [images]="details.images" />
+
+          <div class="intro__copy">
+            <p class="intro__eyebrow mono">
+              {{ entry.domain.code }}
+              @if (entry.product.category; as category) { · {{ category | localize }} }
+            </p>
+            <h1 class="intro__title">{{ entry.product.name | localize }}</h1>
+            <p class="intro__alt mono">{{ altName() }}</p>
+            <p class="intro__tagline">{{ details.tagline | localize }}</p>
+
+            <tx-key-figures [figures]="details.keyFigures" />
+
+            <div class="intro__actions">
+              <button txButton size="lg" type="button" (click)="requestQuote()">
+                {{ t().product.requestQuote }} <tx-icon name="arrow-right" [size]="18" />
+              </button>
+              <tx-quote-toggle [entryId]="entry.id" />
+            </div>
+
+            <a class="intro__contact" [href]="'tel:' + company.phoneHref">
+              <tx-icon name="headset" [size]="18" />
+              <span>{{ t().product.askExpert }} · <strong>{{ company.phone }}</strong></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" [attr.data-accent]="entry.division.accent">
+      <div class="container block">
+        <div class="block__head" txReveal>
+          <p class="block__eyebrow mono">{{ t().product.overview }}</p>
+        </div>
+        <div class="overview">
+          <div class="overview__text" txReveal>
+            @for (paragraph of details.overview; track $index) {
+              <p>{{ paragraph | localize }}</p>
+            }
+          </div>
+          <div class="card" txReveal [revealDelay]="100">
+            <h2 class="card__title">{{ t().product.highlights }}</h2>
+            <tx-check-list [items]="details.highlights" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    @if (details.specs; as specs) {
+      <section class="section section--tint" id="specs" [attr.data-accent]="entry.division.accent">
+        <div class="container block" txReveal>
+          <h2 class="block__title">{{ t().product.specs }}</h2>
+          <tx-spec-table [table]="specs" [caption]="t().product.specs"
+                         [parameterLabel]="t().product.parameter" [valueLabel]="t().product.value" />
+        </div>
+      </section>
+    }
+
+    <section class="section" [attr.data-accent]="entry.division.accent">
+      <div class="container uses">
+        <div class="uses__main" txReveal>
+          <h2 class="block__title">{{ t().product.applications }}</h2>
+          <tx-check-list [items]="details.applications" [columns]="2" />
+
+          <h3 class="uses__sub">{{ t().product.industries }}</h3>
+          <ul class="chips">
+            @for (industry of details.industries; track $index) {
+              <li class="chip">{{ industry | localize }}</li>
+            }
+          </ul>
+        </div>
+
+        @if (details.options?.length) {
+          <div class="card" txReveal [revealDelay]="100">
+            <h2 class="card__title">{{ t().product.options }}</h2>
+            <tx-check-list [items]="details.options!" />
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="section" [attr.data-accent]="entry.division.accent">
+      <div class="container">
+        <div class="quote" txReveal>
+          <div class="quote__copy">
+            <h2 class="quote__title">{{ t().product.quoteTitle }}</h2>
+            <p>{{ t().product.quoteText }}</p>
+          </div>
+          <div class="quote__actions">
+            <button txButton variant="inverse" size="lg" type="button" (click)="requestQuote()">
+              {{ t().product.requestQuote }} <tx-icon name="arrow-right" [size]="18" />
+            </button>
+            <a txButton variant="ghost-inverse" size="lg" [href]="'mailto:' + company.email">{{ company.email }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    @if (related().length) {
+      <section class="section related" [attr.data-accent]="entry.division.accent">
+        <div class="container">
+          <div class="related__head" txReveal>
+            <h2 class="block__title">{{ t().product.otherProducts }}</h2>
+            <a txButton variant="link" [routerLink]="['/solutions', entry.domain.slug]">
+              {{ entry.domain.name | localize }} <tx-icon name="arrow-right" [size]="16" />
+            </a>
+          </div>
+          <ul class="related__grid">
+            @for (item of related(); track item.id) {
+              <li txReveal [revealDelay]="($index % 4) * 70">
+                <tx-product-card [entry]="item" [index]="positionOf(item.product.slug)" />
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
+  }
+}

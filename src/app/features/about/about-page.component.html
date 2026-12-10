@@ -1,0 +1,31 @@
+<tx-page-hero [crumbs]="crumbs()" [eyebrow]="t().about.eyebrow" [title]="t().about.title" [lead]="t().about.lead" />
+
+<section class="section">
+  <div class="container story">
+    <article class="story__block" txReveal>
+      <span class="story__icon"><tx-icon name="target" [size]="26" /></span>
+      <h2>{{ t().about.missionTitle }}</h2>
+      <p>{{ t().about.missionText }}</p>
+    </article>
+
+    <article class="story__block" txReveal [revealDelay]="120">
+      <span class="story__icon"><tx-icon name="globe" [size]="26" /></span>
+      <h2>{{ t().about.bilingualTitle }}</h2>
+      <p>{{ t().about.bilingualText }}</p>
+    </article>
+
+    <div class="story__divisions" txReveal [revealDelay]="200">
+      @for (division of catalog.divisions(); track division.id) {
+        <div class="division" [attr.data-accent]="division.accent">
+          <span class="division__index mono">{{ division.index }}</span>
+          <p class="division__title">{{ division.title | localize }}</p>
+          <p class="division__tagline">{{ division.tagline | localize }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<tx-commitments-section />
+<tx-markets-section />
+<tx-cta-banner />

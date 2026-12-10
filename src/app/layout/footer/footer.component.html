@@ -1,0 +1,45 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__about">
+      <tx-brand-logo [tagline]="t().brand.tagline" />
+      <p>{{ t().footer.about }}</p>
+      <p class="footer__baseline mono">{{ t().brand.baseline }}</p>
+    </div>
+
+    @for (division of catalog.divisions(); track division.id) {
+      <nav class="footer__col" [attr.data-accent]="division.accent" [attr.aria-label]="division.shortTitle | localize">
+        <a class="footer__heading" [routerLink]="['/divisions', division.id]">
+          <span class="mono">{{ division.index }}</span> {{ division.shortTitle | localize }}
+        </a>
+        <ul>
+          @for (domain of catalog.domainsOf(division.id); track domain.slug) {
+            <li><a [routerLink]="['/solutions', domain.slug]">{{ domain.name | localize }}</a></li>
+          }
+        </ul>
+      </nav>
+    }
+
+    <div class="footer__col">
+      <p class="footer__heading">{{ t().footer.contact }}</p>
+      <ul class="footer__contact">
+        <li><tx-icon name="mail" [size]="16" /><a [href]="'mailto:' + company.email">{{ company.email }}</a></li>
+        <li><tx-icon name="phone" [size]="16" /><a [href]="'tel:' + company.phoneHref">{{ company.phone }}</a></li>
+        <li><tx-icon name="pin" [size]="16" /><span>{{ company.address }}</span></li>
+      </ul>
+      <p class="footer__heading footer__heading--spaced">{{ t().footer.company }}</p>
+      <ul>
+        <li><a routerLink="/about">{{ t().nav.about }}</a></li>
+        <li><a routerLink="/catalog">{{ t().nav.catalog }}</a></li>
+        <li><a routerLink="/quote">{{ t().nav.quote }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom mono">
+    <span>© {{ year }} {{ company.name }}. {{ t().footer.rights }}</span>
+    <span class="footer__legal">
+      <a routerLink="/about">{{ t().footer.legal }}</a>
+      <a routerLink="/about">{{ t().footer.privacy }}</a>
+    </span>
+  </div>
+</footer>

@@ -1,0 +1,37 @@
+<fieldset class="facet">
+  <legend class="facet__title mono">{{ t().catalog.division }}</legend>
+  <div class="segments">
+    <button type="button" class="segment" [class.is-active]="!divisionId()" (click)="divisionChange.emit(null)">
+      {{ t().catalog.allDivisions }}
+    </button>
+    @for (division of catalog.divisions(); track division.id) {
+      <button type="button" class="segment" [attr.data-accent]="division.accent"
+              [class.is-active]="divisionId() === division.id" [attr.aria-pressed]="divisionId() === division.id"
+              (click)="divisionChange.emit(division.id)">
+        <span class="segment__index mono">{{ division.index }}</span> {{ division.shortTitle | localize }}
+      </button>
+    }
+  </div>
+</fieldset>
+
+<fieldset class="facet">
+  <legend class="facet__title mono">{{ t().catalog.domain }}</legend>
+  <ul class="domains">
+    <li>
+      <button type="button" class="domain" [class.is-active]="!domainSlug()" (click)="domainChange.emit(null)">
+        <tx-icon name="layers" [size]="16" />
+        <span class="domain__name">{{ t().catalog.allDomains }}</span>
+      </button>
+    </li>
+    @for (domain of visibleDomains(); track domain.slug) {
+      <li [attr.data-accent]="accentOf(domain.divisionId)">
+        <button type="button" class="domain" [class.is-active]="domainSlug() === domain.slug"
+                [attr.aria-pressed]="domainSlug() === domain.slug" (click)="domainChange.emit(domain.slug)">
+          <tx-icon [name]="domain.icon" [size]="16" />
+          <span class="domain__name">{{ domain.name | localize }}</span>
+          <span class="domain__count mono">{{ domain.products.length }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</fieldset>

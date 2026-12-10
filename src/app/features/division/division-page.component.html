@@ -1,0 +1,46 @@
+@if (division(); as division) {
+  <tx-page-hero
+    [accent]="division.accent"
+    [crumbs]="crumbs()"
+    [eyebrow]="'Division ' + division.index + ' · ' + (division.tagline | localize)"
+    [title]="division.title | localize"
+    [lead]="division.description | localize">
+    <div class="facts">
+      <dl class="facts__figures mono">
+        <div><dd>{{ domains().length }}</dd><dt>{{ t().divisions.domains }}</dt></div>
+        <div><dd>{{ familyCount() }}</dd><dt>{{ t().divisions.families }}</dt></div>
+      </dl>
+      <div class="facts__audiences">
+        <p class="facts__label mono">{{ t().division.audiencesTitle }}</p>
+        <ul>
+          @for (audience of division.audiences; track $index) {
+            <li><tx-icon name="check" [size]="14" [stroke]="2" /> {{ audience | localize }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </tx-page-hero>
+
+  <section class="section" [attr.data-accent]="division.accent">
+    <div class="container">
+      <h2 class="section-title" txReveal>{{ t().division.domainsTitle }}</h2>
+      <ul class="tiles">
+        @for (domain of domains(); track domain.slug; let i = $index) {
+          <li txReveal [revealDelay]="(i % 3) * 90">
+            <tx-domain-tile [domain]="domain" [accent]="division.accent" />
+          </li>
+        }
+      </ul>
+
+      @if (otherDivision(); as other) {
+        <a class="switch" txReveal [attr.data-accent]="other.accent" [routerLink]="['/divisions', other.id]">
+          <span class="switch__label mono">{{ t().division.otherDivision }} · {{ other.index }}</span>
+          <span class="switch__title">{{ other.title | localize }}</span>
+          <tx-icon class="switch__arrow" name="arrow-right" [size]="28" />
+        </a>
+      }
+    </div>
+  </section>
+
+  <tx-cta-banner />
+}

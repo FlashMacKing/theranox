@@ -1,0 +1,45 @@
+<tx-page-hero [crumbs]="crumbs()" [eyebrow]="t().catalog.eyebrow" [title]="t().catalog.title" [lead]="t().catalog.lead">
+  <tx-search-field class="hero-search" [(value)]="query" [placeholder]="t().catalog.searchPlaceholder"
+                   [clearLabel]="t().nav.close" />
+</tx-page-hero>
+
+<section class="section">
+  <div class="container layout">
+    <aside class="layout__aside">
+      <tx-catalog-filters
+        [divisionId]="divisionId()"
+        [domainSlug]="domainSlug()"
+        (divisionChange)="selectDivision($event)"
+        (domainChange)="selectDomain($event)" />
+    </aside>
+
+    <div class="layout__main">
+      <header class="toolbar">
+        <p class="toolbar__count">
+          <span class="toolbar__number">{{ results().length }}</span>
+          <span class="mono">{{ t().catalog.results }}</span>
+        </p>
+        @if (isFiltered()) {
+          <button txButton variant="ghost" size="sm" type="button" (click)="reset()">{{ t().catalog.reset }}</button>
+        }
+      </header>
+
+      @if (results().length) {
+        <ul class="grid">
+          @for (entry of results(); track entry.id) {
+            <li class="grid__item">
+              <tx-product-card [entry]="entry" [showDomain]="true"
+                               [index]="positionOf(entry.domain.slug, entry.product.slug)" />
+            </li>
+          }
+        </ul>
+      } @else {
+        <tx-empty-state [message]="t().catalog.empty">
+          <button txButton variant="outline" size="sm" type="button" (click)="reset()">{{ t().catalog.reset }}</button>
+        </tx-empty-state>
+      }
+    </div>
+  </div>
+</section>
+
+<tx-cta-banner />

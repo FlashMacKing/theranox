@@ -1,0 +1,93 @@
+// ─── THERANOX design tokens ──────────────────────────────────────────────
+// Dark "instrument" aesthetic: deep ink surfaces, hairline grids, spectral accents.
+:root {
+  color-scheme: light;
+
+  // Surfaces
+  // Light, clean surfaces ("ink" names kept: 950 = page, 900 = card surface).
+  --ink-950: #ffffff;
+  --ink-950-rgb: 255, 255, 255;
+  --ink-900: #f6f8fc;
+  --ink-900-rgb: 246, 248, 252;
+  --ink-850: #eef3fa;
+  --ink-800: #e4ecf7;
+  --ink-700: #cfdbeb;
+  --line: rgba(16, 42, 86, 0.1);
+  --line-strong: rgba(16, 42, 86, 0.18);
+  --hover: rgba(16, 42, 86, 0.05);
+  --on-accent: #ffffff;
+
+  // Text
+  --text-hi: #0b1b33;
+  --text: #44536b;
+  --text-lo: #6b7a92;
+
+  // Spectral accents
+  // Bright, confident accents: vivid blue for actions, cyan for Life Science.
+  --bio: #0891b2;
+  --bio-rgb: 8, 145, 178;
+  --tech: #2563eb;
+  --tech-rgb: 37, 99, 235;
+  --cyan: #0b5cff;
+  --cyan-rgb: 11, 92, 255;
+  --signal: #0b5cff;
+  --signal-rgb: 11, 92, 255;
+  --danger: #ff6b7d;
+
+  // Default accent (overridden by [data-accent])
+  --accent: var(--cyan);
+  --accent-rgb: var(--cyan-rgb);
+
+  // Typography
+  --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --fs-3xl: clamp(2.1rem, 1.4rem + 3vw, 3.6rem);
+  --fs-hero: clamp(2.8rem, 1.2rem + 6.4vw, 6.6rem);
+
+  // Space & shape
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --container: 1240px;
+  --header-h: 72px;
+
+  // Motion
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 800ms;
+
+  --shadow-glow: 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+  --shadow-card: 0 1px 2px rgba(16, 42, 86, 0.04), 0 8px 24px -12px rgba(16, 42, 86, 0.12);
+}
+
+[data-accent='bio'] {
+  --accent: var(--bio);
+  --accent-rgb: var(--bio-rgb);
+}
+
+[data-accent='tech'] {
+  --accent: var(--tech);
+  --accent-rgb: var(--tech-rgb);
+}

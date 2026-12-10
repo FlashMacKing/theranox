@@ -1,0 +1,53 @@
+<div class="backdrop" (click)="close()"></div>
+
+<div class="dialog" role="dialog" aria-modal="true" [attr.aria-label]="t().nav.searchCatalog">
+  <label class="dialog__search">
+    <tx-icon name="search" [size]="20" />
+    <span class="visually-hidden">{{ t().palette.placeholder }}</span>
+    <input #input type="text" [placeholder]="t().palette.placeholder" [value]="query()"
+           (input)="onQuery($any($event.target).value)" autocomplete="off" spellcheck="false"
+           role="combobox" aria-controls="palette-results" [attr.aria-expanded]="items().length > 0" />
+    <kbd class="mono">Esc</kbd>
+  </label>
+
+  <div class="dialog__results" id="palette-results" role="listbox">
+    @if (domainItems().length) {
+      <p class="group-title mono">{{ t().palette.domains }}</p>
+      @for (item of domainItems(); track item.key) {
+        <ng-container *ngTemplateOutlet="row; context: { $implicit: item }" />
+      }
+    }
+
+    @if (productItems().length) {
+      <p class="group-title mono">{{ t().palette.products }}</p>
+      @for (item of productItems(); track item.key) {
+        <ng-container *ngTemplateOutlet="row; context: { $implicit: item }" />
+      }
+    }
+
+    @if (!items().length) {
+      <p class="empty">{{ t().palette.empty }}</p>
+    }
+  </div>
+
+  <footer class="dialog__footer mono">
+    <span>{{ t().palette.hint }}</span>
+    <span class="keys">
+      <span><kbd>↑</kbd><kbd>↓</kbd> {{ t().palette.navigate }}</span>
+      <span><kbd>↵</kbd> {{ t().palette.open }}</span>
+    </span>
+  </footer>
+</div>
+
+<ng-template #row let-item>
+  <button type="button" class="row" role="option" [attr.data-accent]="item.accent"
+          [class.is-active]="indexOf(item) === activeIndex()" [attr.aria-selected]="indexOf(item) === activeIndex()"
+          (mouseenter)="activeIndex.set(indexOf(item))" (click)="select(item)">
+    <span class="row__icon"><tx-icon [name]="item.icon" [size]="18" /></span>
+    <span class="row__text">
+      <span class="row__title">{{ item.title | localize }}</span>
+      <span class="row__subtitle">{{ item.subtitle | localize }}</span>
+    </span>
+    <tx-icon class="row__go" name="arrow-right" [size]="16" />
+  </button>
+</ng-template>

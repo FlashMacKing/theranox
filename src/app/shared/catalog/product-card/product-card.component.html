@@ -1,0 +1,39 @@
+<article class="card" [class.is-highlighted]="highlighted()" [class.has-sheet]="!!sheetLink()">
+  @if (entry().product.details?.images?.[0]; as cover) {
+    <a class="card__media" [routerLink]="sheetLink()" tabindex="-1" aria-hidden="true">
+      <img [src]="cover.src" [alt]="cover.alt | localize" [width]="cover.width" [height]="cover.height" loading="lazy" />
+    </a>
+  }
+  <header class="card__meta mono">
+    <span class="card__ref">{{ reference() }}</span>
+    @if (entry().product.category; as category) {
+      <span class="card__category">{{ category | localize }}</span>
+    }
+  </header>
+
+  <div class="card__body">
+    <h3 class="card__title">
+      @if (sheetLink(); as link) {
+        <a class="card__link" [routerLink]="link">{{ entry().product.name | localize }}</a>
+      } @else {
+        {{ entry().product.name | localize }}
+      }
+    </h3>
+    <p class="card__alt mono">{{ altName() }}</p>
+    @if (sheetLink(); as link) {
+      <a class="card__sheet" [routerLink]="link">
+        {{ t().product.viewSheet }} <tx-icon name="arrow-right" [size]="14" />
+      </a>
+    }
+  </div>
+
+  <footer class="card__footer">
+    @if (showDomain()) {
+      <a class="card__domain" [routerLink]="['/solutions', entry().domain.slug]">
+        <tx-icon [name]="entry().domain.icon" [size]="16" />
+        <span>{{ entry().domain.name | localize }}</span>
+      </a>
+    }
+    <tx-quote-toggle [entryId]="entry().id" />
+  </footer>
+</article>

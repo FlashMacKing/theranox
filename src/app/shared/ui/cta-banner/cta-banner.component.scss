@@ -1,0 +1,48 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.4fr auto;
+  align-items: end;
+  gap: var(--space-7);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border-radius: calc(var(--radius-lg) + 8px);
+  background: linear-gradient(135deg, var(--cyan) 0%, #3b82f6 100%);
+  color: #fff;
+  box-shadow: 0 30px 60px -30px rgba(var(--cyan-rgb), 0.6);
+  overflow: hidden;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+.banner__copy {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.banner__eyebrow {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.banner__title {
+  font-size: var(--fs-2xl);
+  color: #fff;
+}
+
+.banner__text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+

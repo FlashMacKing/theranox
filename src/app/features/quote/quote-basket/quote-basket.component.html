@@ -1,0 +1,36 @@
+<section class="basket">
+  <header class="basket__head">
+    <h2 class="basket__title">{{ t().quote.basketTitle }}</h2>
+    <span class="basket__count mono">{{ basket.count() }} {{ t().quote.items }}</span>
+  </header>
+
+  @if (basket.isEmpty()) {
+    <div class="basket__empty">
+      <span class="basket__empty-icon"><tx-icon name="clipboard" [size]="26" /></span>
+      <p>{{ t().quote.basketEmpty }}</p>
+      <a txButton variant="outline" size="sm" routerLink="/catalog">{{ t().quote.browse }}</a>
+    </div>
+  } @else {
+    <ul class="basket__list">
+      @for (line of basket.resolvedLines(); track line.entryId) {
+        <li class="line" [attr.data-accent]="line.entry.division.accent">
+          <span class="line__icon"><tx-icon [name]="line.entry.domain.icon" [size]="18" /></span>
+          <span class="line__text">
+            <span class="line__name">{{ line.entry.product.name | localize }}</span>
+            <span class="line__domain mono">{{ line.entry.domain.code }} · {{ line.entry.domain.name | localize }}</span>
+          </span>
+          <tx-quantity-stepper [value]="line.quantity" [label]="t().quote.quantity"
+                               (valueChange)="basket.setQuantity(line.entryId, $event)" />
+          <button type="button" class="line__remove" [attr.aria-label]="t().product.remove"
+                  (click)="basket.remove(line.entryId)">
+            <tx-icon name="trash" [size]="16" />
+          </button>
+        </li>
+      }
+    </ul>
+    <footer class="basket__footer">
+      <a txButton variant="link" routerLink="/catalog"><tx-icon name="plus" [size]="16" /> {{ t().quote.browse }}</a>
+      <button txButton variant="ghost" size="sm" type="button" (click)="basket.clear()">{{ t().quote.clear }}</button>
+    </footer>
+  }
+</section>

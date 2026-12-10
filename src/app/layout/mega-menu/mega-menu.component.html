@@ -1,0 +1,26 @@
+<div class="panel">
+  @for (division of catalog.divisions(); track division.id) {
+    <section class="column" [attr.data-accent]="division.accent">
+      <a class="column__head" [routerLink]="['/divisions', division.id]" (click)="navigate.emit()">
+        <span class="column__index mono">{{ division.index }}</span>
+        <span class="column__titles">
+          <span class="column__title">{{ division.title | localize }}</span>
+          <span class="column__tagline">{{ division.tagline | localize }}</span>
+        </span>
+        <tx-icon class="column__arrow" name="arrow-right" [size]="18" />
+      </a>
+
+      <ul class="column__list">
+        @for (domain of catalog.domainsOf(division.id); track domain.slug) {
+          <li>
+            <a class="link" [routerLink]="['/solutions', domain.slug]" (click)="navigate.emit()">
+              <span class="link__icon"><tx-icon [name]="domain.icon" [size]="18" /></span>
+              <span class="link__text">{{ domain.name | localize }}</span>
+              <span class="link__count mono">{{ domain.products.length }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

@@ -1,0 +1,36 @@
+<section class="hero">
+
+  <div class="container hero__inner">
+    <p class="hero__eyebrow mono">
+      <span class="hero__pulse" aria-hidden="true"></span>
+      {{ t().hero.eyebrow }}
+    </p>
+
+    <h1 class="hero__title">
+      <span class="hero__line">{{ t().hero.titleA }}</span>
+      <span class="hero__line hero__line--accent">{{ t().hero.titleB }}</span>
+    </h1>
+
+    <p class="hero__lead">{{ t().hero.lead }}</p>
+
+    <div class="hero__actions">
+      <a txButton size="lg" routerLink="/catalog">
+        {{ t().hero.ctaPrimary }} <tx-icon name="arrow-right" [size]="18" />
+      </a>
+      <a txButton variant="outline" size="lg" routerLink="/quote">{{ t().hero.ctaSecondary }}</a>
+    </div>
+
+    <div class="hero__divisions">
+      @for (division of catalog.divisions(); track division.id) {
+        <a class="chip" [attr.data-accent]="division.accent" [routerLink]="['/divisions', division.id]">
+          <span class="chip__index mono">{{ division.index }}</span>
+          <span class="chip__text">
+            <span class="chip__title">{{ division.title | localize }}</span>
+            <span class="chip__tagline">{{ division.tagline | localize }}</span>
+          </span>
+          <tx-icon class="chip__arrow" name="arrow-up-right" [size]="18" />
+        </a>
+      }
+    </div>
+  </div>
+</section>

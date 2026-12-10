@@ -1,0 +1,40 @@
+<a class="skip-link" href="#main">{{ t().nav.skip }}</a>
+
+<div class="bar container">
+  <a routerLink="/" class="bar__brand" aria-label="THERANOX">
+    <tx-brand-logo [tagline]="t().brand.tagline" />
+  </a>
+
+  <nav class="nav" aria-label="Primary">
+    <ul class="nav__list">
+      <li class="nav__item nav__item--mega"
+          (mouseenter)="openMega()" (mouseleave)="closeMega()"
+          (focusout)="onMegaFocusOut($event)" (keydown.escape)="closeMega()">
+        <button type="button" class="nav__link" [class.is-open]="megaOpen()"
+                [attr.aria-expanded]="megaOpen()" aria-haspopup="true" (click)="onTriggerClick($event)">
+          {{ t().nav.divisions }}
+          <tx-icon class="nav__chevron" name="chevron-down" [size]="16" />
+        </button>
+        <div class="nav__mega" [class.is-open]="megaOpen()">
+          <tx-mega-menu (navigate)="closeMega()" />
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" routerLink="/catalog" routerLinkActive="is-active">{{ t().nav.catalog }}</a>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" routerLink="/about" routerLinkActive="is-active">{{ t().nav.about }}</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="bar__actions">
+    <tx-search-trigger />
+    <tx-language-switch class="bar__lang" />
+    <tx-quote-indicator />
+    <button type="button" class="bar__menu" (click)="overlays.toggle('drawer')"
+            [attr.aria-expanded]="overlays.drawerOpen()" [attr.aria-label]="t().nav.menu">
+      <tx-icon [name]="overlays.drawerOpen() ? 'close' : 'menu'" [size]="22" />
+    </button>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<section class="section">
+  <div class="container" txReveal>
+    <div class="banner">
+      <div class="banner__copy">
+        <p class="banner__eyebrow mono">{{ t().cta.eyebrow }}</p>
+        <h2 class="banner__title">{{ t().cta.title }}</h2>
+        <p class="banner__text">{{ t().cta.text }}</p>
+      </div>
+
+      <div class="banner__actions">
+        <a txButton variant="inverse" size="lg" routerLink="/quote">
+          {{ t().cta.primary }} <tx-icon name="arrow-right" [size]="18" />
+        </a>
+        <a txButton variant="ghost-inverse" size="lg" routerLink="/catalog">{{ t().cta.secondary }}</a>
+      </div>
+    </div>
+  </div>
+</section>

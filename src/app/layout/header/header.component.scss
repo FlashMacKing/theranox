@@ -1,0 +1,133 @@
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    backdrop-filter var(--dur);
+}
+
+:host(.is-scrolled) {
+  background: rgba(var(--ink-950-rgb), 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--text-hi);
+  color: var(--on-accent);
+  z-index: 10;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 100%;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 38px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text);
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+
+  &:hover,
+  &.is-open,
+  &.is-active {
+    color: var(--text-hi);
+    background: var(--hover);
+  }
+
+  &.is-open .nav__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.nav__chevron {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.nav__mega {
+  // Centred on the viewport (the header is fixed) so the panel never overflows.
+  position: fixed;
+  top: calc(var(--header-h) - 14px);
+  left: 50%;
+  padding-top: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    visibility var(--dur);
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+.bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bar__menu {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text-hi);
+  border: 1px solid var(--line-strong);
+}
+
+@media (max-width: 960px) {
+  .nav,
+  .bar__lang {
+    display: none;
+  }
+
+  .bar__menu {
+    display: grid;
+  }
+}
+
+@media (max-width: 520px) {
+  .bar,
+  .bar__actions {
+    gap: var(--space-2);
+  }
+}

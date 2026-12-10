@@ -1,0 +1,63 @@
+@if (domain(); as domain) {
+  <tx-page-hero
+    [accent]="division()?.accent ?? null"
+    [crumbs]="crumbs()"
+    [eyebrow]="domain.code + ' — ' + domain.headline"
+    [title]="domain.name | localize"
+    [lead]="domain.description | localize">
+    <div class="hero-actions">
+      <a txButton routerLink="/quote">
+        {{ t().domain.requestDomain }} <tx-icon name="arrow-right" [size]="16" />
+      </a>
+      <span class="hero-actions__count mono">
+        <tx-icon [name]="domain.icon" [size]="18" /> {{ domain.products.length }} {{ t().domain.familyCount }}
+      </span>
+    </div>
+  </tx-page-hero>
+
+  <section class="section" [attr.data-accent]="division()?.accent">
+    <div class="container layout">
+      <aside class="layout__aside">
+        <tx-search-field [(value)]="query" [placeholder]="t().domain.filter" [clearLabel]="t().nav.close" />
+        <tx-applications-list [title]="t().domain.applications" [items]="domain.applications" />
+      </aside>
+
+      <div class="layout__main">
+        <header class="layout__head">
+          <h2>{{ t().domain.products }}</h2>
+          <span class="mono">{{ entries().length }} / {{ domain.products.length }}</span>
+        </header>
+
+        @if (entries().length) {
+          <ul class="products">
+            @for (entry of entries(); track entry.id) {
+              <li [id]="entry.product.slug" txReveal [revealDelay]="($index % 3) * 70">
+                <tx-product-card [entry]="entry" [index]="positionOf(entry.product.slug)"
+                                 [highlighted]="highlighted() === entry.product.slug" />
+              </li>
+            }
+          </ul>
+        } @else {
+          <tx-empty-state [message]="t().domain.noResults" />
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="section related">
+      <div class="container">
+        <h2 class="related__title" txReveal>{{ t().domain.related }}</h2>
+        <ul class="related__grid">
+          @for (item of related(); track item.slug; let i = $index) {
+            <li txReveal [revealDelay]="(i % 4) * 80">
+              <tx-domain-tile [domain]="item" [accent]="division()?.accent ?? 'tech'" />
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <tx-cta-banner />
+}

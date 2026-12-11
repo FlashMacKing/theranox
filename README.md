@@ -1,4 +1,4 @@
-# THERANOX — Front-end
+# THERANOX  Front-end
 
 Bilingual (FR/EN) B2B website for THERANOX, a supplier and integrator of scientific, medical and
 high-technology equipment. Angular 17 (standalone components, signals, new control flow).

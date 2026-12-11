@@ -48,7 +48,7 @@ export const DIVISIONS: readonly Division[] = [
     id: 'cleanroom',
     index: '03',
     accent: 'clean',
-    title: text('Salle blanche & maîtrise de la contamination', 'Cleanroom & Contamination Control'),
+    title: text('Salle blanche & environnement propre', 'Cleanroom & Clean Environment'),
     shortTitle: text('Salle blanche', 'Cleanroom'),
     tagline: text(
       'Filtration HEPA/ULPA, FFU, douches à air, passe-plats et postes de travail propres.',

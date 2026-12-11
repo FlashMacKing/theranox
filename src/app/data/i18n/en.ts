@@ -7,7 +7,7 @@ import { IconName } from '@core/models/icon-name.model';
 export const EN = {
   brand: {
     tagline: 'Scientific & Advanced Technologies',
-    baseline: 'Laboratory Equipment · Clean Room · Microelectronics · Research & Development',
+    baseline: 'Laboratory Equipment · Cleanroom · Microelectronics · Research & Development',
   },
   nav: {
     primary: 'Main navigation',
@@ -32,7 +32,7 @@ export const EN = {
     eyebrow: 'Advancing Science Through Technology',
     titleA: 'Scientific equipment,',
     titleB: 'installed and supported.',
-    lead: 'Laboratory, medical, clean-room, microelectronics and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
+    lead: 'Laboratory, medical, cleanroom, microelectronics and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
     ctaPrimary: 'Explore the catalog',
     ctaSecondary: 'Request a quote',
     readout: 'Live catalog index',

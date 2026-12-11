@@ -1,28 +1,8 @@
 <a class="panel" [routerLink]="['/divisions', division().id]">
-
-  <header class="panel__head">
-    <p class="panel__kicker mono">Division {{ division().index }}</p>
-    <h3 class="panel__title">{{ division().title | localize }}</h3>
-    <p class="panel__description">{{ division().description | localize }}</p>
-  </header>
-
-  <ul class="panel__domains">
-    @for (domain of domains(); track domain.slug) {
-      <li class="panel__domain">
-        <tx-icon [name]="domain.icon" [size]="16" />
-        <span>{{ domain.name | localize }}</span>
-      </li>
-    }
-  </ul>
-
-  <footer class="panel__footer">
-    <dl class="panel__figures mono">
-      <div><dt>{{ t().divisions.domains }}</dt><dd>{{ domains().length }}</dd></div>
-      <div><dt>{{ t().divisions.families }}</dt><dd>{{ familyCount() }}</dd></div>
-    </dl>
-    <span class="panel__cta">
-      {{ t().divisions.explore }}
-      <span class="panel__cta-icon"><tx-icon name="arrow-right" [size]="18" /></span>
-    </span>
-  </footer>
+  <span class="panel__icon"><tx-icon [name]="icon()" [size]="24" [stroke]="1.5" /></span>
+  <h3 class="panel__title">{{ division().title | localize }}</h3>
+  <p class="panel__description">{{ division().description | localize }}</p>
+  <span class="panel__cta">
+    {{ t().divisions.explore }} <tx-icon name="arrow-right" [size]="18" />
+  </span>
 </a>

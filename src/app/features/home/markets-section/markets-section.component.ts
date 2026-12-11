@@ -11,7 +11,7 @@ import { SectionHeadingComponent } from '@shared/ui/section-heading/section-head
   template: `
     <section class="section markets">
       <div class="container">
-        <tx-section-heading index="04" [eyebrow]="t().markets.eyebrow" [title]="t().markets.title" />
+        <tx-section-heading align="center" [eyebrow]="t().markets.eyebrow" [title]="t().markets.title" />
       </div>
       <tx-marquee class="markets__ticker" [items]="t().markets.items" />
     </section>

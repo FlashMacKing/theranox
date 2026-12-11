@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CatalogStore } from '@core/catalog/catalog.store';
 import { I18nService } from '@core/i18n/i18n.service';
 import { LocalizePipe } from '@core/i18n/localize.pipe';
 import { Division } from '@core/models/catalog.model';
+import { IconName } from '@core/models/icon-name.model';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
 @Component({
@@ -18,9 +18,8 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
 export class DivisionPanelComponent {
   readonly division = input.required<Division>();
 
-  private readonly catalog = inject(CatalogStore);
   protected readonly t = inject(I18nService).t;
 
-  protected readonly domains = computed(() => this.catalog.domainsOf(this.division().id));
-  protected readonly familyCount = computed(() => this.catalog.familyCountOf(this.division().id));
+  /** Pictogram that reads at a glance: life science vs. advanced technologies. */
+  protected readonly icon = computed<IconName>(() => (this.division().accent === 'bio' ? 'dna' : 'chip'));
 }

@@ -10,6 +10,7 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
 import { PageHeroComponent } from '@shared/ui/page-hero/page-hero.component';
 import { CommitmentsSectionComponent } from '@features/home/commitments-section/commitments-section.component';
 import { MarketsSectionComponent } from '@features/home/markets-section/markets-section.component';
+import { ProcessSectionComponent } from '@features/home/process-section/process-section.component';
 
 @Component({
   selector: 'tx-about-page',
@@ -19,6 +20,7 @@ import { MarketsSectionComponent } from '@features/home/markets-section/markets-
     PageHeroComponent,
     CommitmentsSectionComponent,
     MarketsSectionComponent,
+    ProcessSectionComponent,
     CtaBannerComponent,
     IconComponent,
     RevealDirective,

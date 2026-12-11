@@ -1,150 +1,74 @@
+// One message, one primary action: the hero states what THERANOX does and gets out of the way,
+// leaving the featured products visible just below the fold.
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: 86svh;
-  padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-8);
-  background: linear-gradient(180deg, #eaf2ff 0%, var(--ink-950) 100%);
-  overflow: hidden;
+  padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-7);
+  background: linear-gradient(180deg, #f1f6ff 0%, var(--ink-950) 100%);
 }
 
 .hero__inner {
-  position: relative;
   display: grid;
-  gap: var(--space-6);
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+  animation: rise 800ms var(--ease-out) both;
 }
 
 .hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: fit-content;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text);
-  animation: rise 900ms var(--ease-out) both;
-}
-
-.hero__pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--bio);
+  color: var(--cyan);
 }
 
 .hero__title {
-  display: grid;
-  font-size: var(--fs-hero);
+  max-width: 22ch;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
-.hero__line {
-  animation: rise 1100ms var(--ease-out) both;
-  animation-delay: 120ms;
-}
-
-.hero__line--accent {
-  animation-delay: 240ms;
+.hero__accent {
+  display: block;
   color: var(--cyan);
 }
 
 .hero__lead {
-  max-width: 60ch;
+  max-width: 58ch;
   font-size: var(--fs-lg);
   color: var(--text);
-  animation: rise 1100ms var(--ease-out) 360ms both;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  animation: rise 1100ms var(--ease-out) 460ms both;
-}
-
-.hero__divisions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 420px));
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-  animation: rise 1100ms var(--ease-out) 580ms both;
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.chip {
-  display: flex;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  background: var(--ink-950);
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color var(--dur) var(--ease-out),
-    transform var(--dur) var(--ease-out);
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-3);
+}
+
+.hero__link {
+  font-weight: 500;
+  color: var(--text-hi);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
 
   &:hover {
-    border-color: rgba(var(--accent-rgb), 0.7);
-    transform: translateY(-2px);
+    color: var(--cyan);
+    text-decoration-color: currentColor;
   }
-
-  &:hover .chip__arrow {
-    transform: translate(3px, -3px);
-  }
-}
-
-.chip__index {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
-  font-size: var(--fs-sm);
-}
-
-.chip__text {
-  flex: 1;
-  display: grid;
-  min-width: 0;
-}
-
-.chip__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--text-hi);
-}
-
-.chip__tagline {
-  font-size: var(--fs-xs);
-  color: var(--text-lo);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.chip__arrow {
-  color: var(--accent);
-  transition: transform var(--dur) var(--ease-out);
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero__inner { animation: none; }
+}

@@ -29,7 +29,7 @@ import { RevealDirective } from '@shared/directives/reveal.directive';
     .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
     :host(.is-centered) .eyebrow::after { content: ''; width: 28px; height: 1px; background: currentColor; }
     .eyebrow__index { color: var(--text-lo); }
-    .title { font-size: var(--fs-3xl); }
+    .title { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem); }
     .lead { font-size: var(--fs-lg); color: var(--text); max-width: 62ch; }
   `,
 })

@@ -4,39 +4,30 @@ import { SeoService } from '@core/seo/seo.service';
 import { CtaBannerComponent } from '@shared/ui/cta-banner/cta-banner.component';
 import { CommitmentsSectionComponent } from './commitments-section/commitments-section.component';
 import { DivisionsShowcaseComponent } from './divisions-showcase/divisions-showcase.component';
-import { DomainExplorerComponent } from './domain-explorer/domain-explorer.component';
+import { FeaturedProductsSectionComponent } from './featured-products/featured-products-section.component';
 import { HeroSectionComponent } from './hero-section/hero-section.component';
-import { MarketsSectionComponent } from './markets-section/markets-section.component';
-import { ProcessSectionComponent } from './process-section/process-section.component';
-import { StatsBandComponent } from './stats-band/stats-band.component';
 
-/** Home page: a pure composition of self-contained sections. */
+/**
+ * Home page, kept deliberately short so visitors focus on one thing at a time:
+ * what we do → what we sell → where to go → why trust us → one clear next step.
+ */
 @Component({
   selector: 'tx-home-page',
   standalone: true,
   imports: [
     HeroSectionComponent,
-    StatsBandComponent,
+    FeaturedProductsSectionComponent,
     DivisionsShowcaseComponent,
-    DomainExplorerComponent,
     CommitmentsSectionComponent,
-    ProcessSectionComponent,
-    MarketsSectionComponent,
     CtaBannerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <tx-hero-section />
-    <tx-stats-band />
+    <tx-featured-products-section />
     <tx-divisions-showcase />
-    <tx-domain-explorer />
-    <tx-commitments-section />
-    @defer (on viewport) {
-      <tx-process-section />
-      <tx-markets-section />
-    } @placeholder {
-      <div style="min-height: 60vh"></div>
-    }
+    <!-- Three benefits: tailored solutions, system integration, technical assistance. -->
+    <tx-commitments-section [pick]="[1, 3, 4]" />
     <tx-cta-banner />
   `,
 })

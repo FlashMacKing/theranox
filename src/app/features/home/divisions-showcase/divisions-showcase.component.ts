@@ -13,7 +13,7 @@ import { DivisionPanelComponent } from './division-panel.component';
   template: `
     <section class="section">
       <div class="container showcase">
-        <tx-section-heading index="01" [eyebrow]="t().divisions.eyebrow" [title]="t().divisions.title" [lead]="t().divisions.lead" />
+        <tx-section-heading align="center" [eyebrow]="t().divisions.eyebrow" [title]="t().divisions.title" [lead]="t().divisions.lead" />
         <div class="showcase__grid">
           @for (division of catalog.divisions(); track division.id; let i = $index) {
             <div class="showcase__cell" txReveal [revealDelay]="i * 140">
@@ -25,8 +25,8 @@ import { DivisionPanelComponent } from './division-panel.component';
     </section>
   `,
   styles: `
-    .showcase { display: grid; gap: var(--space-8); }
-    .showcase__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--space-4); }
+    .showcase { display: grid; gap: var(--space-7); }
+    .showcase__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); max-width: 980px; width: 100%; margin-inline: auto; }
     @media (max-width: 900px) { .showcase__grid { grid-template-columns: 1fr; } }
   `,
 })

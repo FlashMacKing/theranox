@@ -2,7 +2,7 @@
   <tx-page-hero
     [accent]="division()?.accent ?? null"
     [crumbs]="crumbs()"
-    [eyebrow]="domain.code + ' — ' + domain.headline"
+    [eyebrow]="domain.code + ' — ' + (division()?.shortTitle | localize)"
     [title]="domain.name | localize"
     [lead]="domain.description | localize">
     <div class="hero-actions">
@@ -18,7 +18,7 @@
   <section class="section" [attr.data-accent]="division()?.accent">
     <div class="container layout">
       <aside class="layout__aside">
-        <tx-search-field [(value)]="query" [placeholder]="t().domain.filter" [clearLabel]="t().nav.close" />
+        <tx-search-field [(value)]="query" [placeholder]="t().domain.filter" [clearLabel]="t().nav.clear" />
         <tx-applications-list [title]="t().domain.applications" [items]="domain.applications" />
       </aside>
 

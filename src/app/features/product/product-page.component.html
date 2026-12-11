@@ -13,7 +13,7 @@
               @if (entry.product.category; as category) { · {{ category | localize }} }
             </p>
             <h1 class="intro__title">{{ entry.product.name | localize }}</h1>
-            <p class="intro__alt mono">{{ altName() }}</p>
+            @if (altName(); as alt) { <p class="intro__alt mono">{{ alt }}</p> }
             <p class="intro__tagline">{{ details.tagline | localize }}</p>
 
             <tx-key-figures [figures]="details.keyFigures" />
@@ -52,6 +52,18 @@
         </div>
       </div>
     </section>
+
+    @if (details.variants?.length) {
+      <section class="section section--tint" id="models" [attr.data-accent]="entry.division.accent">
+        <div class="container block">
+          <div class="block__head" txReveal>
+            <h2 class="block__title">{{ t().product.variants }}</h2>
+            <p class="block__lead">{{ details.variants!.length }} {{ t().product.variantsCount }} · {{ t().product.variantsLead }}</p>
+          </div>
+          <tx-variant-explorer [variants]="details.variants!" />
+        </div>
+      </section>
+    }
 
     @if (details.specs; as specs) {
       <section class="section section--tint" id="specs" [attr.data-accent]="entry.division.accent">

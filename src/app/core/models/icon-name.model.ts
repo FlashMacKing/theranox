@@ -9,7 +9,10 @@ export type DomainIconName =
   | 'wave'
   | 'magnet'
   | 'radiation'
-  | 'atom';
+  | 'atom'
+  | 'airflow'
+  | 'airlock'
+  | 'workstation';
 
 /** Interface glyphs. */
 export type UiIconName =

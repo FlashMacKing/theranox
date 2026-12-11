@@ -14,7 +14,7 @@ import { LanguageSwitchComponent } from '../language-switch/language-switch.comp
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.is-open]': 'overlays.drawerOpen()', '[attr.aria-hidden]': '!overlays.drawerOpen()' },
   template: `
-    <nav class="drawer" aria-label="Mobile">
+    <nav class="drawer" [attr.aria-label]="t().nav.mobile">
       @for (division of catalog.divisions(); track division.id) {
         <section class="group" [attr.data-accent]="division.accent">
           <a class="group__title" [routerLink]="['/divisions', division.id]" (click)="overlays.close()">

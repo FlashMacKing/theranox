@@ -28,6 +28,8 @@
   --bio-rgb: 8, 145, 178;
   --tech: #2563eb;
   --tech-rgb: 37, 99, 235;
+  --clean: #059669;
+  --clean-rgb: 5, 150, 105;
   --cyan: #0b5cff;
   --cyan-rgb: 11, 92, 255;
   --signal: #0b5cff;
@@ -85,6 +87,11 @@
 [data-accent='bio'] {
   --accent: var(--bio);
   --accent-rgb: var(--bio-rgb);
+}
+
+[data-accent='clean'] {
+  --accent: var(--clean);
+  --accent-rgb: var(--clean-rgb);
 }
 
 [data-accent='tech'] {

@@ -7,9 +7,13 @@ import { IconName } from '@core/models/icon-name.model';
 export const EN = {
   brand: {
     tagline: 'Scientific & Advanced Technologies',
-    baseline: 'Laboratory Equipment · Microelectronics · Nanotechnology · Research & Development',
+    baseline: 'Laboratory Equipment · Clean Room · Microelectronics · Research & Development',
   },
   nav: {
+    primary: 'Main navigation',
+    mobile: 'Mobile navigation',
+    breadcrumb: 'Breadcrumb',
+    clear: 'Clear search',
     home: 'Home',
     divisions: 'Divisions',
     catalog: 'Catalog',
@@ -28,7 +32,7 @@ export const EN = {
     eyebrow: 'Advancing Science Through Technology',
     titleA: 'Scientific equipment,',
     titleB: 'installed and supported.',
-    lead: 'Laboratory, medical, microelectronics and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
+    lead: 'Laboratory, medical, clean-room, microelectronics and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
     ctaPrimary: 'Explore the catalog',
     ctaSecondary: 'Request a quote',
     readout: 'Live catalog index',
@@ -54,9 +58,9 @@ export const EN = {
     markets: 'Markets served',
   },
   divisions: {
-    eyebrow: 'Two fields of expertise',
+    eyebrow: 'Three fields of expertise',
     title: 'Choose your field.',
-    lead: 'Two divisions, each with its own product specialists.',
+    lead: 'Three divisions, each with its own product specialists.',
     domains: 'domains',
     families: 'product families',
     explore: 'Explore the division',
@@ -147,6 +151,9 @@ export const EN = {
     quoteTitle: 'Get a tailored quote',
     quoteText: 'Configuration, delivery, installation and training: a THERANOX specialist replies within one business day.',
     otherProducts: 'Other products in this domain',
+    variants: 'Models & versions',
+    variantsCount: 'models',
+    variantsLead: 'Select a model to see its photo and specifications.',
   },
   catalog: {
     eyebrow: 'Full catalog',

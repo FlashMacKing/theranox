@@ -17,7 +17,7 @@ export const domainToPaletteItem = (domain: Domain, accent: Accent): PaletteItem
   key: `d:${domain.slug}`,
   kind: 'domain',
   title: domain.name,
-  subtitle: { fr: `${domain.code} · ${domain.headline}`, en: `${domain.code} · ${domain.headline}` },
+  subtitle: { fr: `${domain.code} · ${domain.summary.fr}`, en: `${domain.code} · ${domain.summary.en}` },
   icon: domain.icon,
   accent,
   route: ['/solutions', domain.slug],

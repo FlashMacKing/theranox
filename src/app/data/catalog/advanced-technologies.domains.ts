@@ -1,6 +1,6 @@
 import { Domain } from '@core/models/catalog.model';
 import { product, text } from './catalog.builders';
-import { CLEAN_BOOTH, CLIMATIC_CHAMBER, THERMAL_STREAM, UV_TEST_CHAMBER } from './product-sheets';
+import { CLIMATIC_CHAMBER, THERMAL_STREAM, UV_TEST_CHAMBER } from './product-sheets';
 
 const MICRO = {
   probe: text('Stations sous pointes', 'Probe Stations'),
@@ -11,7 +11,6 @@ const MICRO = {
   surface: text('Traitement de surface', 'Surface Treatment'),
   temperature: text('Contrôle thermique', 'Temperature Control'),
   thermal: text('Tests thermiques', 'Thermal Testing'),
-  cleanRoom: text('Salle blanche', 'Clean Room'),
 };
 
 export const ADVANCED_TECHNOLOGIES_DOMAINS: readonly Domain[] = [
@@ -45,7 +44,6 @@ export const ADVANCED_TECHNOLOGIES_DOMAINS: readonly Domain[] = [
       product('Plasma Cleaners', 'Nettoyeurs plasma', MICRO.surface),
       product('Thermal Stream Temperature Conditioners', 'Conditionneurs de température Thermal Stream', MICRO.temperature, THERMAL_STREAM),
       product('High & Low Temperature Boxes', 'Enceintes haute & basse température', MICRO.thermal),
-      product('Clean Booths', 'Chambres propres / cabines à environnement contrôlé', MICRO.cleanRoom, CLEAN_BOOTH),
     ],
   },
   {

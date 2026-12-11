@@ -2,9 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { I18nService } from '@core/i18n/i18n.service';
 import { LocalizePipe } from '@core/i18n/localize.pipe';
-import { Division } from '@core/models/catalog.model';
+import { Accent, Division } from '@core/models/catalog.model';
 import { IconName } from '@core/models/icon-name.model';
 import { IconComponent } from '@shared/ui/icon/icon.component';
+
+const DIVISION_ICONS: Readonly<Record<Accent, IconName>> = { bio: 'dna', tech: 'chip', clean: 'airflow' };
 
 @Component({
   selector: 'tx-division-panel',
@@ -21,5 +23,5 @@ export class DivisionPanelComponent {
   protected readonly t = inject(I18nService).t;
 
   /** Pictogram that reads at a glance: life science vs. advanced technologies. */
-  protected readonly icon = computed<IconName>(() => (this.division().accent === 'bio' ? 'dna' : 'chip'));
+  protected readonly icon = computed<IconName>(() => DIVISION_ICONS[this.division().accent]);
 }

@@ -29,9 +29,22 @@ export const scoreText = (haystack: string, tokens: readonly string[]): number =
   return score;
 };
 
+/** Model names and references (e.g. "Tunnel air shower", "DA1475TU") make a family findable by its models. */
+const variantText = (e: CatalogEntry): string =>
+  (e.product.details?.variants ?? [])
+    .map((v) => [both(v.name), ...(v.specs?.models ?? []).map((m) => (typeof m === 'string' ? m : both(m)))].join(' '))
+    .join(' ');
+
 const entryHaystack = (e: CatalogEntry): string =>
   normalizeForSearch(
-    [both(e.product.name), both(e.product.category), both(e.domain.name), e.domain.headline, e.domain.code].join(' '),
+    [
+      both(e.product.name),
+      both(e.product.category),
+      both(e.domain.name),
+      e.domain.headline,
+      e.domain.code,
+      variantText(e),
+    ].join(' '),
   );
 
 const domainHaystack = (d: Domain): string =>

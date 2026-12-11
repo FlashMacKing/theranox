@@ -1,10 +1,10 @@
 import { DomainIconName } from './icon-name.model';
 import { LocalizedText } from './i18n.model';
 
-export type DivisionId = 'life-science' | 'advanced-technologies';
+export type DivisionId = 'life-science' | 'advanced-technologies' | 'cleanroom';
 
 /** Visual identity of a division, mapped to design tokens. */
-export type Accent = 'bio' | 'tech';
+export type Accent = 'bio' | 'tech' | 'clean';
 
 export interface Division {
   readonly id: DivisionId;
@@ -39,9 +39,20 @@ export interface SpecRow {
 
 export interface SpecTable {
   /** Column headers — model references, or a single "Value" column. */
-  readonly models: readonly string[];
+  readonly models: readonly (string | LocalizedText)[];
   readonly rows: readonly SpecRow[];
   readonly note?: LocalizedText;
+}
+
+/** A model or version within a product family (e.g. "Air Shower Tunnel Type"). */
+export interface ProductVariant {
+  readonly slug: string;
+  readonly name: LocalizedText;
+  readonly summary: LocalizedText;
+  readonly image?: ProductImage;
+  /** Short list of distinguishing points. */
+  readonly features?: readonly LocalizedText[];
+  readonly specs?: SpecTable;
 }
 
 /** Rich product sheet. Families without one are shown as simple catalog cards. */
@@ -55,6 +66,8 @@ export interface ProductDetails {
   readonly industries: readonly LocalizedText[];
   readonly specs?: SpecTable;
   readonly options?: readonly LocalizedText[];
+  /** Models and versions available in this family. */
+  readonly variants?: readonly ProductVariant[];
 }
 
 export interface ProductFamily {

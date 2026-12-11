@@ -1,0 +1,69 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+// ── Tabs with progress ──
+.tabs { display: flex; flex: 1; gap: var(--space-5); min-width: 0; }
+
+.tab {
+  flex: 1 1 0; min-width: 0; max-width: 280px;
+  display: grid; grid-template-columns: auto 1fr; align-items: baseline;
+  column-gap: var(--space-3); row-gap: var(--space-3);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  text-align: left; color: var(--text-lo);
+  transition: color 0.2s;
+}
+.tab:hover, .tab.is-current { color: var(--text-hi); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--radius-sm); }
+
+.tab__index { font-size: var(--fs-xs); color: var(--accent); }
+.tab__label { font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tab__track {
+  grid-column: 1 / -1;
+  position: relative; height: 3px; overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+}
+
+.tab__bar {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: var(--cyan);
+  transform-origin: left;
+  transform: scaleX(1);
+}
+.tab__bar.is-timed { animation: progress linear both; }
+.tab__bar.is-paused { animation-play-state: paused; }
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+// ── Round buttons ──
+.buttons { display: flex; gap: var(--space-2); flex: none; }
+
+.round {
+  display: grid; place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-950);
+  color: var(--text-hi);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+}
+.round:hover { background: var(--hover); transform: translateY(-1px); }
+.round:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.round--primary { background: var(--cyan); border-color: var(--cyan); color: var(--on-accent); }
+.round--primary:hover { background: color-mix(in srgb, var(--cyan) 85%, #000); }
+
+@media (max-width: 640px) {
+  :host { flex-direction: column-reverse; align-items: stretch; gap: var(--space-5); }
+  .tab__label { display: none; }
+  .buttons { justify-content: center; }
+}

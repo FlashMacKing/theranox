@@ -100,10 +100,10 @@ export const THERMAL_STREAM: ProductDetails = {
     image('thermal-stream-2', 1200, 900, 'Gamme de systèmes de forçage thermique', 'Range of temperature forcing systems'),
   ],
   keyFigures: [
-    { value: 'ATS-535 · ATS-710', label: text('Modèles', 'Models') },
     { value: '< 3 min', label: text('-40 °C → ambiante', '-40 °C → ambient') },
     { value: '±2,0 °C', label: text('Homogénéité autour de la consigne', 'Uniformity around setpoint') },
     { value: '0', label: text('Enceinte nécessaire', 'Chamber required') },
+    { value: 'ATS-535 · ATS-710', label: text('Modèles', 'Models') },
   ],
   highlights: [
     text('Jet d’air dirigé : seul le composant est mis en température', 'Directed air jet: only the device is brought to temperature'),

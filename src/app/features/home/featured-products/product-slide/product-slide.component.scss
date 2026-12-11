@@ -1,0 +1,106 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+// ── Copy ──
+.slide__copy { display: grid; gap: var(--space-5); align-content: center; }
+
+.slide__domain {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.slide__title {
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  a { color: var(--text-hi); text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--accent); }
+}
+
+.slide__tagline { font-size: var(--fs-lg); color: var(--text); max-width: 46ch; }
+
+.slide__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.figure {
+  display: grid; gap: var(--space-1); align-content: start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--ink-950);
+  border: 1px solid var(--line);
+}
+.figure__value { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md); color: var(--text-hi); }
+.figure__label { font-size: var(--fs-xs); color: var(--text-lo); order: 2; }
+
+.slide__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2); }
+
+// ── Visual ──
+.slide__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid; place-items: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 70% 20%, rgba(var(--accent-rgb), 0.14) 0%, transparent 60%),
+    linear-gradient(160deg, #eef4ff 0%, #ffffff 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.slide__image {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  padding: var(--space-5);
+  transform: scale(1.04);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.slide__badge {
+  position: absolute; top: var(--space-4); left: var(--space-4); z-index: 1;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 6px 18px -6px rgba(var(--accent-rgb), 0.6);
+}
+
+// Entrance motion, driven by the slider's `.is-active` class.
+:host(.is-active) {
+  .slide__image { transform: scale(1); }
+  .slide__copy > * { animation: slide-in 0.7s var(--ease-out) both; }
+  .slide__copy > :nth-child(2) { animation-delay: 60ms; }
+  .slide__copy > :nth-child(3) { animation-delay: 120ms; }
+  .slide__copy > :nth-child(4) { animation-delay: 180ms; }
+  .slide__copy > :nth-child(5) { animation-delay: 240ms; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.is-active) .slide__copy > * { animation: none; }
+  .slide__image { transition: none; transform: none; }
+}
+
+@media (max-width: 900px) {
+  :host { grid-template-columns: 1fr; gap: var(--space-6); }
+  .slide__visual { order: -1; }
+}
+
+@media (max-width: 520px) {
+  .slide__figures { grid-template-columns: 1fr; }
+  .slide__actions > * { flex: 1 1 100%; justify-content: center; }
+}

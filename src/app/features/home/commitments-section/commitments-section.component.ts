@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { I18nService } from '@core/i18n/i18n.service';
 import { RevealDirective } from '@shared/directives/reveal.directive';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 import { SectionHeadingComponent } from '@shared/ui/section-heading/section-heading.component';
 
+/** THERANOX's commitments as simple benefit cards. */
 @Component({
   selector: 'tx-commitments-section',
   standalone: true,
@@ -11,15 +12,14 @@ import { SectionHeadingComponent } from '@shared/ui/section-heading/section-head
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section">
-      <div class="container">
-        <tx-section-heading index="03" [eyebrow]="t().commitments.eyebrow" [title]="t().commitments.title" [lead]="t().commitments.lead" />
-        <ul class="grid">
-          @for (item of t().commitments.items; track item.title; let i = $index) {
-            <li class="cell" txReveal [revealDelay]="i * 80">
-              <span class="cell__num mono">0{{ i + 1 }}</span>
-              <span class="cell__icon"><tx-icon [name]="item.icon" [size]="24" [stroke]="1.4" /></span>
-              <h3 class="cell__title">{{ item.title }}</h3>
-              <p class="cell__text">{{ item.text }}</p>
+      <div class="container wrap">
+        <tx-section-heading align="center" [eyebrow]="t().commitments.eyebrow" [title]="t().commitments.title" [lead]="t().commitments.lead" />
+        <ul class="grid" [style.--cols]="items().length > 3 ? 3 : items().length">
+          @for (item of items(); track item.title; let i = $index) {
+            <li class="card" txReveal [revealDelay]="i * 80">
+              <span class="card__icon"><tx-icon [name]="item.icon" [size]="22" [stroke]="1.5" /></span>
+              <h3 class="card__title">{{ item.title }}</h3>
+              <p class="card__text">{{ item.text }}</p>
             </li>
           }
         </ul>
@@ -27,25 +27,25 @@ import { SectionHeadingComponent } from '@shared/ui/section-heading/section-head
     </section>
   `,
   styles: `
-    .grid {
-      position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: var(--space-8);
-      border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
-    }
-    .cell { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6) var(--space-5); border-left: 1px solid var(--line); min-height: 300px; }
-    .cell:first-child { border-left: 0; }
-    .cell__num { font-size: var(--fs-xs); color: var(--text-lo); }
-    .cell__icon { display: grid; place-items: center; width: 52px; height: 52px; margin-block: var(--space-4);
-      border-radius: 50%; border: 1px solid rgba(var(--cyan-rgb), .35); color: var(--cyan); }
-    .cell__title { font-size: var(--fs-lg); }
-    .cell__text { font-size: var(--fs-sm); }
-    @media (max-width: 1100px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .cell { border-top: 1px solid var(--line); min-height: 0; }
-      .cell:nth-child(odd) { border-left: 0; }
-    }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .cell { border-left: 0; } }
+    .wrap { display: grid; gap: var(--space-7); }
+    .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-5); }
+    .card { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--ink-900); }
+    .card__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--space-2);
+      border-radius: var(--radius-md); background: var(--ink-950); color: var(--cyan); box-shadow: var(--shadow-card); }
+    .card__title { font-size: var(--fs-lg); }
+    .card__text { font-size: var(--fs-sm); color: var(--text); }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   `,
 })
 export class CommitmentsSectionComponent {
+  /** Indexes of the commitments to show; all of them when omitted. */
+  readonly pick = input<readonly number[]>();
+
   protected readonly t = inject(I18nService).t;
+
+  protected readonly items = computed(() => {
+    const all = this.t().commitments.items;
+    const pick = this.pick();
+    return pick ? pick.map((i) => all[i]).filter((item) => item !== undefined) : all;
+  });
 }

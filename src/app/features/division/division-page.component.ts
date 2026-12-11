@@ -39,8 +39,8 @@ export class DivisionPageComponent {
   protected readonly division = computed(() => this.catalog.division(this.divisionId()));
   protected readonly domains = computed(() => this.catalog.domainsOf(this.divisionId()));
   protected readonly familyCount = computed(() => this.catalog.familyCountOf(this.divisionId()));
-  protected readonly otherDivision = computed(() =>
-    this.catalog.divisions().find((d) => d.id !== this.divisionId()),
+  protected readonly otherDivisions = computed(() =>
+    this.catalog.divisions().filter((d) => d.id !== this.divisionId()),
   );
 
   protected readonly crumbs = computed<readonly Crumb[]>(() => {

@@ -84,7 +84,7 @@ export class DomainPageComponent {
     const seo = inject(SeoService);
     effect(() => {
       const domain = this.domain();
-      if (domain) seo.update(`${domain.headline}`, this.i18n.localize(domain.summary));
+      if (domain) seo.update(this.i18n.localize(domain.name), this.i18n.localize(domain.summary));
     });
     // Reset the filter when navigating between domains (component is reused by the router).
     effect(() => {

@@ -19,7 +19,7 @@
         {{ entry().product.name | localize }}
       }
     </h3>
-    <p class="card__alt mono">{{ altName() }}</p>
+    @if (altName(); as alt) { <p class="card__alt mono">{{ alt }}</p> }
     @if (sheetLink(); as link) {
       <a class="card__sheet" [routerLink]="link">
         {{ t().product.viewSheet }} <tx-icon name="arrow-right" [size]="14" />

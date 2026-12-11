@@ -66,4 +66,10 @@ export const ICONS: Readonly<Record<IconName, readonly string[]>> = {
     'M7.25 3.77A9.5 3.8 60 1 0 16.75 20.23A9.5 3.8 60 1 0 7.25 3.77z',
     'M16.75 3.77A9.5 3.8 -60 1 0 7.25 20.23A9.5 3.8 -60 1 0 16.75 3.77z',
   ],
+  // Filter housing with downward laminar airflow.
+  airflow: ['M3 4h18v4H3z', 'M5 6h14', 'M7 11v8', 'M12 11v9', 'M17 11v8', 'M5.5 17.5L7 19l1.5-1.5', 'M10.5 18.5L12 20l1.5-1.5', 'M15.5 17.5L17 19l1.5-1.5'],
+  // Airlock: two doors around a passage, with an arrow through.
+  airlock: ['M3 3h6v18H3z', 'M15 3h6v18h-6z', 'M7 12h.01', 'M17 12h.01', 'M9.5 12h5', 'M12.5 10l2 2-2 2'],
+  // Laminar workstation: hood over a worktop.
+  workstation: ['M4 3h16v6H4z', 'M6 6h12', 'M4 9v6h16V9', 'M3 15h18', 'M6 15v6', 'M18 15v6', 'M9 11v2', 'M12 11v2', 'M15 11v2'],
 };

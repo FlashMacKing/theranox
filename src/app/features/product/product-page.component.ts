@@ -16,6 +16,7 @@ import { CheckListComponent } from './check-list/check-list.component';
 import { KeyFiguresComponent } from './key-figures/key-figures.component';
 import { ProductGalleryComponent } from './product-gallery/product-gallery.component';
 import { SpecTableComponent } from './spec-table/spec-table.component';
+import { VariantExplorerComponent } from './variant-explorer/variant-explorer.component';
 
 /** Full product sheet: gallery, key figures, overview, specifications, applications. */
 @Component({
@@ -34,6 +35,7 @@ import { SpecTableComponent } from './spec-table/spec-table.component';
     KeyFiguresComponent,
     SpecTableComponent,
     CheckListComponent,
+    VariantExplorerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-page.component.html',
@@ -58,7 +60,8 @@ export class ProductPageComponent {
   protected readonly altName = computed(() => {
     const name = this.entry()?.product.name;
     if (!name) return '';
-    return this.i18n.lang() === 'fr' ? name.en : name.fr;
+    // English trade name as a cross-reference for French readers only.
+    return this.i18n.lang() === 'fr' && name.en !== name.fr ? name.en : '';
   });
 
   /** Other products of the same domain, product sheets first. */

@@ -5,7 +5,7 @@
     <tx-brand-logo [tagline]="t().brand.tagline" />
   </a>
 
-  <nav class="nav" aria-label="Primary">
+  <nav class="nav" [attr.aria-label]="t().nav.primary">
     <ul class="nav__list">
       <li class="nav__item nav__item--mega"
           (mouseenter)="openMega()" (mouseleave)="closeMega()"

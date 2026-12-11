@@ -32,13 +32,15 @@
         }
       </ul>
 
-      @if (otherDivision(); as other) {
-        <a class="switch" txReveal [attr.data-accent]="other.accent" [routerLink]="['/divisions', other.id]">
-          <span class="switch__label mono">{{ t().division.otherDivision }} · {{ other.index }}</span>
-          <span class="switch__title">{{ other.title | localize }}</span>
-          <tx-icon class="switch__arrow" name="arrow-right" [size]="28" />
-        </a>
-      }
+      <div class="switches">
+        @for (other of otherDivisions(); track other.id) {
+          <a class="switch" txReveal [attr.data-accent]="other.accent" [routerLink]="['/divisions', other.id]">
+            <span class="switch__label mono">{{ t().division.otherDivision }} · {{ other.index }}</span>
+            <span class="switch__title">{{ other.title | localize }}</span>
+            <tx-icon class="switch__arrow" name="arrow-right" [size]="28" />
+          </a>
+        }
+      </div>
     </div>
   </section>
 

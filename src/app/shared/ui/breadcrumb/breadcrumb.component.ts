@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { I18nService } from '@core/i18n/i18n.service';
 import { RouterLink } from '@angular/router';
 
 export interface Crumb {
@@ -12,7 +13,7 @@ export interface Crumb {
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav aria-label="Breadcrumb">
+    <nav [attr.aria-label]="t().nav.breadcrumb">
       <ol class="crumbs mono">
         @for (crumb of items(); track crumb.label; let last = $last) {
           <li>
@@ -36,4 +37,5 @@ export interface Crumb {
 })
 export class BreadcrumbComponent {
   readonly items = input.required<readonly Crumb[]>();
+  protected readonly t = inject(I18nService).t;
 }

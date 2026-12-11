@@ -26,7 +26,7 @@ import { DivisionPanelComponent } from './division-panel.component';
   `,
   styles: `
     .showcase { display: grid; gap: var(--space-7); }
-    .showcase__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); max-width: 980px; width: 100%; margin-inline: auto; }
+    .showcase__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); max-width: 1180px; width: 100%; margin-inline: auto; }
     @media (max-width: 900px) { .showcase__grid { grid-template-columns: 1fr; } }
   `,
 })

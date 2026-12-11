@@ -43,7 +43,7 @@ export const LIFE_SCIENCE_DOMAINS: readonly Domain[] = [
     divisionId: 'life-science',
     code: 'LS-02',
     icon: 'dna',
-    name: text('Recherche Life Science & R&D', 'Life Science Research & R&D'),
+    name: text('Recherche en sciences de la vie & R&D', 'Life Science Research & R&D'),
     headline: 'Life Science Research & Laboratory Equipment',
     summary: text(
       'Culture cellulaire, sécurité biologique, préparation et consommables pour la recherche.',

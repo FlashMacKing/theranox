@@ -34,9 +34,12 @@ export class ProductCardComponent {
     () => `${this.entry().domain.code}·${String(this.index() + 1).padStart(2, '0')}`,
   );
 
-  /** The name in the *other* language — a bilingual technical cross-reference. */
+  /**
+   * The English trade name under the French one, as a technical cross-reference.
+   * Not shown in English: a French line there reads as a missing translation.
+   */
   protected readonly altName = computed(() => {
     const { name } = this.entry().product;
-    return this.i18n.lang() === 'fr' ? name.en : name.fr;
+    return this.i18n.lang() === 'fr' && name.en !== name.fr ? name.en : '';
   });
 }

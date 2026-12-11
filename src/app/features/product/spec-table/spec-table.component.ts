@@ -18,7 +18,7 @@ import { SpecTable } from '@core/models/catalog.model';
         <thead>
           <tr>
             <th scope="col">{{ parameterLabel() }}</th>
-            @for (model of columns(); track model) { <th scope="col" class="mono">{{ model }}</th> }
+            @for (model of columns(); track $index) { <th scope="col" class="mono">{{ model | localize }}</th> }
           </tr>
         </thead>
         <tbody>
@@ -44,7 +44,7 @@ import { SpecTable } from '@core/models/catalog.model';
       letter-spacing: .04em; color: var(--text-hi); }
     thead th.mono { color: var(--accent); }
     tbody th { position: sticky; left: 0; z-index: 1; background: var(--ink-950); font-weight: 500; color: var(--text); }
-    td { color: var(--text-hi); }
+    td { color: var(--text-hi); white-space: normal; min-width: 8rem; }
     tbody tr:hover th, tbody tr:hover td { background: var(--ink-900); }
     .note { font-size: var(--fs-xs); color: var(--text-lo); }
   `,

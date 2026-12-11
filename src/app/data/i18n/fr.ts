@@ -2,10 +2,14 @@ import { Dictionary } from './en';
 
 export const FR: Dictionary = {
   brand: {
-    tagline: 'Scientific & Advanced Technologies',
-    baseline: 'Équipements de laboratoire · Microélectronique · Nanotechnologies · Recherche & Développement',
+    tagline: 'Sciences & technologies avancées',
+    baseline: 'Équipements de laboratoire · Salle blanche · Microélectronique · Recherche & Développement',
   },
   nav: {
+    primary: 'Navigation principale',
+    mobile: 'Navigation mobile',
+    breadcrumb: "Fil d'Ariane",
+    clear: 'Effacer la recherche',
     home: 'Accueil',
     divisions: 'Divisions',
     catalog: 'Catalogue',
@@ -21,10 +25,10 @@ export const FR: Dictionary = {
     quoteBasket: 'Sélection pour devis',
   },
   hero: {
-    eyebrow: 'Advancing Science Through Technology',
+    eyebrow: 'Faire avancer la science par la technologie',
     titleA: 'Équipements scientifiques,',
     titleB: 'installés et accompagnés.',
-    lead: "Équipements de laboratoire, médicaux, de microélectronique et nucléaires des meilleurs fabricants — avec un seul spécialiste THERANOX, de votre première question jusqu’à l’étalonnage final.",
+    lead: "Équipements de laboratoire, médicaux, de salle blanche, de microélectronique et nucléaires des meilleurs fabricants — avec un seul spécialiste THERANOX, de votre première question jusqu’à l’étalonnage final.",
     ctaPrimary: 'Explorer le catalogue',
     ctaSecondary: 'Demander un devis',
     readout: 'Index catalogue en direct',
@@ -50,9 +54,9 @@ export const FR: Dictionary = {
     markets: 'Marchés servis',
   },
   divisions: {
-    eyebrow: "Deux grands domaines d'expertise",
+    eyebrow: "Trois domaines d'expertise",
     title: 'Choisissez votre domaine.',
-    lead: 'Deux divisions, chacune avec ses propres spécialistes produits.',
+    lead: 'Trois divisions, chacune avec ses propres spécialistes produits.',
     domains: 'domaines',
     families: 'familles de produits',
     explore: 'Explorer la division',
@@ -142,6 +146,9 @@ export const FR: Dictionary = {
     showImage: "Afficher l'image",
     quoteTitle: 'Obtenez un devis sur mesure',
     quoteText: 'Configuration, livraison, installation et formation : un spécialiste THERANOX vous répond sous un jour ouvré.',
+    variants: 'Modèles & versions',
+    variantsCount: 'modèles',
+    variantsLead: 'Sélectionnez un modèle pour voir sa photo et ses caractéristiques.',
     otherProducts: 'Autres produits du domaine',
   },
   catalog: {

@@ -16,4 +16,19 @@
       <a class="hero__link" routerLink="/quote">{{ t().hero.ctaSecondary }}</a>
     </div>
   </div>
+
+  <div class="container">
+    <figure class="hero__photo">
+      <img
+        src="assets/images/lab-hero-1600.webp"
+        srcset="assets/images/lab-hero-900.webp 900w, assets/images/lab-hero-1600.webp 1600w"
+        sizes="(max-width: 1280px) 100vw, 1240px"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+        [alt]="t().hero.photoAlt"
+      />
+    </figure>
+  </div>
 </section>

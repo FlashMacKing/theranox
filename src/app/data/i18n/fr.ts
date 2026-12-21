@@ -3,7 +3,7 @@ import { Dictionary } from './en';
 export const FR: Dictionary = {
   brand: {
     tagline: 'Sciences & technologies avancées',
-    baseline: 'Équipements de laboratoire · Salle blanche · Microélectronique · Recherche & Développement',
+    baseline: 'Équipements de laboratoire · Salle blanche · Nucléaire & radioprotection',
   },
   nav: {
     primary: 'Navigation principale',
@@ -26,9 +26,10 @@ export const FR: Dictionary = {
   },
   hero: {
     eyebrow: 'Faire avancer la science par la technologie',
+    photoAlt: 'Chercheurs en combinaison de protection travaillant au microscope dans un laboratoire en salle blanche',
     titleA: 'Équipements scientifiques,',
     titleB: 'installés et accompagnés.',
-    lead: "Équipements de laboratoire, médicaux, de salle blanche, de microélectronique et nucléaires des meilleurs fabricants — avec un seul spécialiste THERANOX, de votre première question jusqu’à l’étalonnage final.",
+    lead: "Équipements de laboratoire, médicaux, de salle blanche et nucléaires des meilleurs fabricants — avec un seul spécialiste THERANOX, de votre première question jusqu’à l’étalonnage final.",
     ctaPrimary: 'Explorer le catalogue',
     ctaSecondary: 'Demander un devis',
     readout: 'Index catalogue en direct',
@@ -36,8 +37,8 @@ export const FR: Dictionary = {
   },
   featured: {
     eyebrow: 'Produits phares',
-    title: 'Des équipements d’essai conçus pour les laboratoires exigeants.',
-    lead: 'Essais thermiques et environnementaux de précision — sélectionnés, installés et accompagnés par les spécialistes THERANOX.',
+    title: 'La radioprotection, pensée pour vos équipes.',
+    lead: 'Postes blindés, stockage, déchets, portes et écrans plombés — sélectionnés, installés et accompagnés par les spécialistes THERANOX.',
     label: 'Produits phares',
     slide: 'Diapositive',
     of: 'sur',
@@ -207,8 +208,8 @@ export const FR: Dictionary = {
       newRequest: 'Nouvelle demande',
     },
     direct: {
-      title: 'Vous préférez échanger ?',
-      text: "Nos ingénieurs d'application sont disponibles du lundi au vendredi, de 9h à 18h.",
+      title: 'Vous préférez nous écrire ?',
+      text: 'Envoyez-nous un e-mail : un spécialiste produit vous répond sous un jour ouvré.',
     },
   },
   about: {
@@ -217,8 +218,11 @@ export const FR: Dictionary = {
     lead: "THERANOX est un fournisseur et intégrateur de solutions scientifiques, médicales et industrielles spécialisé dans la distribution d'équipements de laboratoire, de recherche et de haute technologie.",
     missionTitle: 'Notre mission',
     missionText: "Nous accompagnons les laboratoires d'analyses médicales, les établissements hospitaliers, les universités, les centres de recherche et les industriels dans leurs besoins en équipements scientifiques, instruments de mesure, systèmes de caractérisation et technologies avancées.",
-    bilingualTitle: 'Un catalogue technique bilingue',
-    bilingualText: "Notre catalogue est publié en français et en anglais, l'anglais restant la langue de référence des désignations techniques pour faciliter les relations avec les fabricants internationaux.",
+    valueTitle: 'Notre valeur ajoutée',
+    valueEurope:
+      "Theranox accompagne les projets scientifiques, technologiques et aéronautiques dans les technologies avancées en Europe et en Afrique. Depuis son siège de Toulouse, en France, notre entreprise intervient auprès des laboratoires scientifiques, des centres de recherche, des universités et des acteurs du secteur aéronautique en France, en Suisse et plus largement en Europe. Nous accompagnons ces acteurs en fournissant des équipements scientifiques, des solutions technologiques spécialisées et des moyens adaptés aux environnements de recherche et de développement. Nos domaines d'intervention couvrent notamment les technologies de pointe, la microélectronique, les semi-conducteurs, les technologies quantiques ainsi que les infrastructures dédiées à la recherche scientifique et à l'innovation aéronautique.",
+    valueAfrica:
+      "Dans le cadre de notre développement international, Theranox étend désormais ses activités au continent africain, avec de nouveaux projets en Tunisie. À travers des partenariats universitaires et des collaborations avec les acteurs de la recherche, nous contribuons à la réalisation de projets dans les domaines de la microélectronique, des semi-conducteurs et des technologies quantiques. Nous accompagnons ces initiatives par la fourniture d'équipements, de solutions techniques et de technologies adaptées aux besoins des laboratoires et des établissements académiques. Cette nouvelle dynamique s'inscrit dans notre volonté de soutenir l'innovation scientifique, de favoriser les transferts de compétences et de contribuer au développement des technologies de nouvelle génération en Europe et en Afrique.",
   },
   notFound: {
     code: 'Erreur 404',

@@ -31,13 +31,13 @@ import { ProductImage } from '@core/models/catalog.model';
   `,
   styles: `
     :host { display: grid; gap: var(--space-3); }
-    .stage { display: grid; place-items: center; aspect-ratio: 4 / 3; margin: 0; padding: var(--space-4);
+    .stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 4 / 3; margin: 0; padding: var(--space-4);
       border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; overflow: hidden; }
-    .stage img { width: 100%; height: 100%; object-fit: contain; animation: fade 300ms var(--ease-out); }
+    .stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; animation: fade 300ms var(--ease-out); }
     .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--space-2); }
     .thumb { aspect-ratio: 4 / 3; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm);
       background: #fff; opacity: .7; transition: opacity var(--dur-fast), border-color var(--dur-fast); }
-    .thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .thumb img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
     .thumb:hover { opacity: 1; }
     .thumb.is-active { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .2); }
     @keyframes fade { from { opacity: 0; } }

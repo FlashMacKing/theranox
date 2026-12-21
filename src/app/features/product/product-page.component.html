@@ -25,9 +25,9 @@
               <tx-quote-toggle [entryId]="entry.id" />
             </div>
 
-            <a class="intro__contact" [href]="'tel:' + company.phoneHref">
+            <a class="intro__contact" [href]="'mailto:' + company.email">
               <tx-icon name="headset" [size]="18" />
-              <span>{{ t().product.askExpert }} · <strong>{{ company.phone }}</strong></span>
+              <span>{{ t().product.askExpert }} · <strong>{{ company.email }}</strong></span>
             </a>
           </div>
         </div>

@@ -1,11 +1,7 @@
 .story {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
-
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-  }
 }
 
 .story__block {
@@ -22,6 +18,11 @@
   }
 }
 
+.story__block p {
+  max-width: 80ch;
+  line-height: 1.7;
+}
+
 .story__icon {
   display: grid;
   place-items: center;
@@ -33,14 +34,12 @@
 }
 
 .story__divisions {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-5);
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
-    grid-column: auto;
   }
 }
 

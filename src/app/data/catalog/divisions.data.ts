@@ -1,7 +1,8 @@
 import { Division } from '@core/models/catalog.model';
 import { text } from './catalog.builders';
 
-export const DIVISIONS: readonly Division[] = [
+/** Every division, in display order. Hidden ones are filtered out in ./index.ts. */
+export const ALL_DIVISIONS: readonly Division[] = [
   {
     id: 'life-science',
     index: '01',
@@ -24,29 +25,8 @@ export const DIVISIONS: readonly Division[] = [
     ],
   },
   {
-    id: 'advanced-technologies',
-    index: '02',
-    accent: 'tech',
-    title: text('Microélectronique & technologies avancées', 'Microelectronics & Advanced Technologies'),
-    shortTitle: text('Microélectronique & Nucléaire', 'Microelectronics & Nuclear'),
-    tagline: text(
-      'Microélectronique, nanotechnologies, photonique, matériaux, RF, magnétisme et nucléaire.',
-      'Microelectronics, nanotechnology, photonics, materials, RF, magnetism and nuclear.',
-    ),
-    description: text(
-      "Des solutions de fabrication, de mesure et de caractérisation pour les salles blanches, les laboratoires de semi-conducteurs, la photonique, les matériaux avancés, la RF, le magnétisme et les technologies nucléaires.",
-      'Fabrication, measurement and characterisation solutions for clean rooms, semiconductor labs, photonics, advanced materials, RF, magnetism and nuclear technologies.',
-    ),
-    audiences: [
-      text('Laboratoires de microélectronique', 'Microelectronics laboratories'),
-      text('Centres de recherche semi-conducteurs', 'Semiconductor research centres'),
-      text('Aéronautique & industrie de pointe', 'Aerospace & high-tech industry'),
-      text('Nucléaire & applications réglementées', 'Nuclear & regulated applications'),
-    ],
-  },
-  {
     id: 'cleanroom',
-    index: '03',
+    index: '02',
     accent: 'clean',
     title: text('Salle blanche & environnement propre', 'Cleanroom & Clean Environment'),
     shortTitle: text('Salle blanche', 'Cleanroom'),
@@ -63,6 +43,50 @@ export const DIVISIONS: readonly Division[] = [
       text('Production pharmaceutique & biotech', 'Pharmaceutical & biotech production'),
       text('Hôpitaux & laboratoires', 'Hospitals & laboratories'),
       text('Industrie agroalimentaire', 'Food industry'),
+    ],
+  },
+  {
+    id: 'nuclear',
+    index: '03',
+    accent: 'nuclear',
+    title: text('Équipements nucléaires & radioprotection', 'Nuclear Equipment & Radiation Protection'),
+    shortTitle: text('Nucléaire', 'Nuclear'),
+    tagline: text(
+      'Postes blindés, stockage, déchets, portes et écrans de radioprotection.',
+      'Shielded workstations, storage, waste, doors and radiation screens.',
+    ),
+    description: text(
+      'Des équipements blindés au plomb pour manipuler, stocker et éliminer les sources radioactives et protéger le personnel — en médecine nucléaire, en radiopharmacie, en laboratoire de recherche et dans l’industrie nucléaire.',
+      'Lead-shielded equipment to handle, store and dispose of radioactive sources and to protect staff — in nuclear medicine, radiopharmacy, research laboratories and the nuclear industry.',
+    ),
+    audiences: [
+      text('Services de médecine nucléaire', 'Nuclear medicine departments'),
+      text('Radiopharmacies', 'Radiopharmacies'),
+      text('Centres de recherche', 'Research centres'),
+      text('Industrie nucléaire', 'Nuclear industry'),
+    ],
+  },
+  {
+    id: 'advanced-technologies',
+    index: '04',
+    accent: 'tech',
+    // Hidden for now: set to false (or remove) to bring the division and its 8 domains back.
+    hidden: true,
+    title: text('Microélectronique & technologies avancées', 'Microelectronics & Advanced Technologies'),
+    shortTitle: text('Microélectronique & Nucléaire', 'Microelectronics & Nuclear'),
+    tagline: text(
+      'Microélectronique, nanotechnologies, photonique, matériaux, RF, magnétisme et nucléaire.',
+      'Microelectronics, nanotechnology, photonics, materials, RF, magnetism and nuclear.',
+    ),
+    description: text(
+      "Des solutions de fabrication, de mesure et de caractérisation pour les salles blanches, les laboratoires de semi-conducteurs, la photonique, les matériaux avancés, la RF, le magnétisme et les technologies nucléaires.",
+      'Fabrication, measurement and characterisation solutions for clean rooms, semiconductor labs, photonics, advanced materials, RF, magnetism and nuclear technologies.',
+    ),
+    audiences: [
+      text('Laboratoires de microélectronique', 'Microelectronics laboratories'),
+      text('Centres de recherche semi-conducteurs', 'Semiconductor research centres'),
+      text('Aéronautique & industrie de pointe', 'Aerospace & high-tech industry'),
+      text('Nucléaire & applications réglementées', 'Nuclear & regulated applications'),
     ],
   },
 ];

@@ -6,7 +6,12 @@ import { Accent, Division } from '@core/models/catalog.model';
 import { IconName } from '@core/models/icon-name.model';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
-const DIVISION_ICONS: Readonly<Record<Accent, IconName>> = { bio: 'dna', tech: 'chip', clean: 'airflow' };
+const DIVISION_ICONS: Readonly<Record<Accent, IconName>> = {
+  bio: 'dna',
+  tech: 'chip',
+  clean: 'airflow',
+  nuclear: 'radiation',
+};
 
 @Component({
   selector: 'tx-division-panel',

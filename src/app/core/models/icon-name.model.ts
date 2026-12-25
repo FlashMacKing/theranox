@@ -12,7 +12,8 @@ export type DomainIconName =
   | 'atom'
   | 'airflow'
   | 'airlock'
-  | 'workstation';
+  | 'workstation'
+  | 'shield';
 
 /** Interface glyphs. */
 export type UiIconName =
@@ -35,7 +36,6 @@ export type UiIconName =
   | 'pause'
   | 'play'
   | 'trash'
-  | 'shield'
   | 'cog'
   | 'headset'
   | 'layers'

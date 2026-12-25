@@ -30,6 +30,9 @@
   --tech-rgb: 37, 99, 235;
   --clean: #059669;
   --clean-rgb: 5, 150, 105;
+  // Amber, the colour of radiation signage, dark enough for text on white (AA).
+  --nuclear: #b45309;
+  --nuclear-rgb: 180, 83, 9;
   --cyan: #0b5cff;
   --cyan-rgb: 11, 92, 255;
   --signal: #0b5cff;
@@ -87,6 +90,11 @@
 [data-accent='bio'] {
   --accent: var(--bio);
   --accent-rgb: var(--bio-rgb);
+}
+
+[data-accent='nuclear'] {
+  --accent: var(--nuclear);
+  --accent-rgb: var(--nuclear-rgb);
 }
 
 [data-accent='clean'] {

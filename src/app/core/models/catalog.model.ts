@@ -1,10 +1,10 @@
 import { DomainIconName } from './icon-name.model';
 import { LocalizedText } from './i18n.model';
 
-export type DivisionId = 'life-science' | 'advanced-technologies' | 'cleanroom';
+export type DivisionId = 'life-science' | 'advanced-technologies' | 'cleanroom' | 'nuclear';
 
 /** Visual identity of a division, mapped to design tokens. */
-export type Accent = 'bio' | 'tech' | 'clean';
+export type Accent = 'bio' | 'tech' | 'clean' | 'nuclear';
 
 export interface Division {
   readonly id: DivisionId;
@@ -15,6 +15,8 @@ export interface Division {
   readonly tagline: LocalizedText;
   readonly description: LocalizedText;
   readonly audiences: readonly LocalizedText[];
+  /** Hidden divisions (and their domains and products) are left out of the whole site. */
+  readonly hidden?: boolean;
 }
 
 export interface ProductImage {

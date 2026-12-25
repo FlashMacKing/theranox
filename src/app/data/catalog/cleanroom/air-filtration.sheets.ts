@@ -162,7 +162,7 @@ export const FAN_FILTER_UNITS: ProductDetails = {
     photo('ffu-ec-mini', 'FFU mini', 'Mini FFU'),
   ],
   keyFigures: [
-    { value: text('Classe 1 → 100 000', 'Class 1 → 100,000'), label: text('Propreté atteignable', 'Achievable cleanliness') },
+    { value: text('Classe 1 → 100\u00a0000', 'Class 1 → 100,000'), label: text('Propreté atteignable', 'Achievable cleanliness') },
     { value: text('0,35–0,5 m/s', '0.35–0.5 m/s'), label: text("Vitesse d'air", 'Air velocity') },
     { value: '180 mm', label: text('Hauteur version extra-plate', 'Super-thin height') },
     { value: 'UL · SEMI · CE', label: text('Certifications', 'Certifications') },

@@ -34,7 +34,7 @@ export const CLIMATIC_CHAMBER: ProductDetails = {
   keyFigures: [
     { value: '-70 → +180 °C', label: text('Plage de température', 'Temperature range') },
     { value: '10 → 98 % HR', label: text("Plage d'humidité", 'Humidity range') },
-    { value: '±0,5 °C', label: text('Homogénéité dès', 'Uniformity from') },
+    { value: text('±0,5 °C', '±0.5 °C'), label: text('Homogénéité dès', 'Uniformity from') },
     { value: '64 → 1000 L', label: text('Volumes utiles', 'Test volumes') },
   ],
   highlights: [
@@ -101,7 +101,7 @@ export const THERMAL_STREAM: ProductDetails = {
   ],
   keyFigures: [
     { value: '< 3 min', label: text('-40 °C → ambiante', '-40 °C → ambient') },
-    { value: '±2,0 °C', label: text('Homogénéité autour de la consigne', 'Uniformity around setpoint') },
+    { value: text('±2,0 °C', '±2.0 °C'), label: text('Homogénéité autour de la consigne', 'Uniformity around setpoint') },
     { value: '0', label: text('Enceinte nécessaire', 'Chamber required') },
     { value: 'ATS-535 · ATS-710', label: text('Modèles', 'Models') },
   ],

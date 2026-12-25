@@ -7,7 +7,7 @@ import { IconName } from '@core/models/icon-name.model';
 export const EN = {
   brand: {
     tagline: 'Scientific & Advanced Technologies',
-    baseline: 'Laboratory Equipment · Cleanroom · Microelectronics · Research & Development',
+    baseline: 'Laboratory Equipment · Cleanroom · Microelectronics · Nuclear',
   },
   nav: {
     primary: 'Main navigation',
@@ -30,6 +30,7 @@ export const EN = {
   },
   hero: {
     eyebrow: 'Advancing Science Through Technology',
+    photoAlt: 'Researchers in protective suits working at a microscope in a cleanroom laboratory',
     titleA: 'Scientific equipment,',
     titleB: 'installed and supported.',
     lead: 'Laboratory, medical, cleanroom, microelectronics and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
@@ -40,8 +41,8 @@ export const EN = {
   },
   featured: {
     eyebrow: 'Featured products',
-    title: 'Test equipment built for demanding labs.',
-    lead: 'Precision thermal and environmental testing — selected, installed and supported by THERANOX specialists.',
+    title: 'Equipment for every demanding environment.',
+    lead: 'Thermal testing, cleanroom, biosafety and radiation protection — selected, installed and supported by THERANOX specialists.',
     label: 'Featured products',
     slide: 'Slide',
     of: 'of',
@@ -58,9 +59,9 @@ export const EN = {
     markets: 'Markets served',
   },
   divisions: {
-    eyebrow: 'Three fields of expertise',
+    eyebrow: 'Four fields of expertise',
     title: 'Choose your field.',
-    lead: 'Three divisions, each with its own product specialists.',
+    lead: 'Four divisions, each with its own product specialists.',
     domains: 'domains',
     families: 'product families',
     explore: 'Explore the division',
@@ -211,8 +212,8 @@ export const EN = {
       newRequest: 'Start a new request',
     },
     direct: {
-      title: 'Prefer to talk?',
-      text: 'Our application engineers are available Monday to Friday, 9am–6pm (CET).',
+      title: 'Prefer to email us?',
+      text: 'Write to us directly — a product specialist replies within one business day.',
     },
   },
   about: {
@@ -221,8 +222,11 @@ export const EN = {
     lead: 'THERANOX is a supplier and integrator of scientific, medical and industrial solutions specialised in laboratory, research and high-technology equipment.',
     missionTitle: 'Our mission',
     missionText: 'We support medical analysis laboratories, hospitals, universities, research centres and manufacturers with scientific equipment, measuring instruments, characterisation systems and advanced technologies.',
-    bilingualTitle: 'A bilingual technical catalog',
-    bilingualText: 'Our catalog is published in French and English, with English as the reference language for technical product names to simplify relations with international manufacturers.',
+    valueTitle: 'Our added value',
+    valueEurope:
+      'Theranox supports scientific, technological and aerospace projects in advanced technologies across Europe and Africa. From our headquarters in Toulouse, France, we work with scientific laboratories, research centres, universities and aerospace companies in France, Switzerland and across Europe. We support them by supplying scientific equipment, specialised technology solutions and resources suited to research and development environments. Our fields of activity include cutting-edge technologies, microelectronics, semiconductors and quantum technologies, as well as infrastructure dedicated to scientific research and aerospace innovation.',
+    valueAfrica:
+      'As part of our international growth, Theranox is now extending its activities to the African continent, with new projects in Tunisia. Through university partnerships and collaborations with research stakeholders, we contribute to projects in microelectronics, semiconductors and quantum technologies. We support these initiatives by supplying equipment, technical solutions and technologies tailored to the needs of laboratories and academic institutions. This new momentum reflects our commitment to supporting scientific innovation, fostering skills transfer and contributing to the development of next-generation technologies in Europe and Africa.',
   },
   notFound: {
     code: 'Error 404',

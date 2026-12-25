@@ -23,7 +23,6 @@
       <p class="footer__heading">{{ t().footer.contact }}</p>
       <ul class="footer__contact">
         <li><tx-icon name="mail" [size]="16" /><a [href]="'mailto:' + company.email">{{ company.email }}</a></li>
-        <li><tx-icon name="phone" [size]="16" /><a [href]="'tel:' + company.phoneHref">{{ company.phone }}</a></li>
         <li><tx-icon name="pin" [size]="16" /><span>{{ company.address }}</span></li>
       </ul>
       <p class="footer__heading footer__heading--spaced">{{ t().footer.company }}</p>

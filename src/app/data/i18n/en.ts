@@ -7,7 +7,7 @@ import { IconName } from '@core/models/icon-name.model';
 export const EN = {
   brand: {
     tagline: 'Scientific & Advanced Technologies',
-    baseline: 'Laboratory Equipment · Cleanroom · Nuclear & Radiation Protection',
+    baseline: 'Laboratory Equipment · Cleanroom · Microelectronics · Nuclear',
   },
   nav: {
     primary: 'Main navigation',
@@ -33,7 +33,7 @@ export const EN = {
     photoAlt: 'Researchers in protective suits working at a microscope in a cleanroom laboratory',
     titleA: 'Scientific equipment,',
     titleB: 'installed and supported.',
-    lead: 'Laboratory, medical, cleanroom and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
+    lead: 'Laboratory, medical, cleanroom, microelectronics and nuclear equipment from leading manufacturers — with one THERANOX specialist from your first question to final calibration.',
     ctaPrimary: 'Explore the catalog',
     ctaSecondary: 'Request a quote',
     readout: 'Live catalog index',
@@ -41,8 +41,8 @@ export const EN = {
   },
   featured: {
     eyebrow: 'Featured products',
-    title: 'Radiation protection, designed around your teams.',
-    lead: 'Shielded workstations, storage, waste, lead-lined doors and screens — selected, installed and supported by THERANOX specialists.',
+    title: 'Equipment for every demanding environment.',
+    lead: 'Thermal testing, cleanroom, biosafety and radiation protection — selected, installed and supported by THERANOX specialists.',
     label: 'Featured products',
     slide: 'Slide',
     of: 'of',
@@ -59,9 +59,9 @@ export const EN = {
     markets: 'Markets served',
   },
   divisions: {
-    eyebrow: 'Three fields of expertise',
+    eyebrow: 'Four fields of expertise',
     title: 'Choose your field.',
-    lead: 'Three divisions, each with its own product specialists.',
+    lead: 'Four divisions, each with its own product specialists.',
     domains: 'domains',
     families: 'product families',
     explore: 'Explore the division',

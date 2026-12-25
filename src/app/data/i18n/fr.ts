@@ -3,7 +3,7 @@ import { Dictionary } from './en';
 export const FR: Dictionary = {
   brand: {
     tagline: 'Sciences & technologies avancées',
-    baseline: 'Équipements de laboratoire · Salle blanche · Nucléaire & radioprotection',
+    baseline: 'Équipements de laboratoire · Salle blanche · Microélectronique · Nucléaire',
   },
   nav: {
     primary: 'Navigation principale',
@@ -29,7 +29,7 @@ export const FR: Dictionary = {
     photoAlt: 'Chercheurs en combinaison de protection travaillant au microscope dans un laboratoire en salle blanche',
     titleA: 'Équipements scientifiques,',
     titleB: 'installés et accompagnés.',
-    lead: "Équipements de laboratoire, médicaux, de salle blanche et nucléaires des meilleurs fabricants — avec un seul spécialiste THERANOX, de votre première question jusqu’à l’étalonnage final.",
+    lead: "Équipements de laboratoire, médicaux, de salle blanche, de microélectronique et nucléaires des meilleurs fabricants — avec un seul spécialiste THERANOX, de votre première question jusqu’à l’étalonnage final.",
     ctaPrimary: 'Explorer le catalogue',
     ctaSecondary: 'Demander un devis',
     readout: 'Index catalogue en direct',
@@ -37,8 +37,8 @@ export const FR: Dictionary = {
   },
   featured: {
     eyebrow: 'Produits phares',
-    title: 'La radioprotection, pensée pour vos équipes.',
-    lead: 'Postes blindés, stockage, déchets, portes et écrans plombés — sélectionnés, installés et accompagnés par les spécialistes THERANOX.',
+    title: 'Des équipements pour chaque environnement exigeant.',
+    lead: 'Essais thermiques, salle blanche, sécurité biologique et radioprotection — sélectionnés, installés et accompagnés par les spécialistes THERANOX.',
     label: 'Produits phares',
     slide: 'Diapositive',
     of: 'sur',
@@ -55,9 +55,9 @@ export const FR: Dictionary = {
     markets: 'Marchés servis',
   },
   divisions: {
-    eyebrow: "Trois domaines d'expertise",
+    eyebrow: "Quatre domaines d'expertise",
     title: 'Choisissez votre domaine.',
-    lead: 'Trois divisions, chacune avec ses propres spécialistes produits.',
+    lead: 'Quatre divisions, chacune avec ses propres spécialistes produits.',
     domains: 'domaines',
     families: 'familles de produits',
     explore: 'Explorer la division',

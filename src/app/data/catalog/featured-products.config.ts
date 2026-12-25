@@ -13,14 +13,12 @@ export interface FeaturedProductRef {
 export const FEATURED_PRODUCTS = new InjectionToken<readonly FeaturedProductRef[]>('FEATURED_PRODUCTS', {
   providedIn: 'root',
   factory: () => [
-    { domainSlug: 'nuclear-shielding', productSlug: 'l-block-shielded-workstation' },
-    { domainSlug: 'nuclear-shielding', productSlug: 'radiation-shielding-doors' },
-    { domainSlug: 'nuclear-shielding', productSlug: 'mobile-radiation-shields' },
-    { domainSlug: 'nuclear-shielding', productSlug: 'shielded-safety-storage' },
-    // Last: its current photo carries a supplier watermark.
-    { domainSlug: 'nuclear-shielding', productSlug: 'shielded-waste-containers' },
-    // Shown again once the Microelectronics & Nuclear division is unhidden:
+    // Divisions alternate, so consecutive slides show different kinds of products.
     { domainSlug: 'microelectronics-nanotechnology', productSlug: 'thermal-stream-temperature-conditioners' },
+    { domainSlug: 'air-filtration-ffu', productSlug: 'fan-filter-units-ffu' },
+    { domainSlug: 'nuclear-shielding', productSlug: 'l-block-shielded-workstation' },
     { domainSlug: 'environmental-thermal-testing', productSlug: 'climatic-chambers' },
+    { domainSlug: 'clean-workstations-enclosures', productSlug: 'biosafety-cabinets' },
+    { domainSlug: 'nuclear-shielding', productSlug: 'shielded-safety-storage' },
   ],
 });

@@ -44,4 +44,38 @@ export const NUCLEAR_DOMAINS: readonly Domain[] = [
       product('Mobile Radiation Shields', 'Écrans mobiles de radioprotection', NUCLEAR.protection, MOBILE_SHIELDS),
     ],
   },
+  {
+    slug: 'nuclear-radiation',
+    divisionId: 'nuclear',
+    code: 'NU-02',
+    icon: 'radiation',
+    name: text('Nucléaire & radioprotection', 'Nuclear & Radiation Detection'),
+    headline: 'Nuclear Technologies & Radiation Detection',
+    summary: text(
+      'Détection, mesure et protection pour les applications réglementées.',
+      'Detection, measurement and protection for regulated applications.',
+    ),
+    description: text(
+      'Solutions destinées aux laboratoires spécialisés, aux centres de recherche, aux établissements hospitaliers et aux applications industrielles réglementées.',
+      'Solutions for specialised laboratories, research centres, hospitals and regulated industrial applications.',
+    ),
+    applications: [
+      text('Médecine nucléaire et radiothérapie', 'Nuclear medicine and radiotherapy'),
+      text('Surveillance environnementale', 'Environmental monitoring'),
+      text('Démantèlement et cycle du combustible', 'Decommissioning and fuel cycle'),
+      text('Dosimétrie du personnel', 'Personnel dosimetry'),
+    ],
+    products: [
+      product('Radiation Detection Systems', 'Systèmes de détection des rayonnements'),
+      product('Gamma Spectrometry Systems', 'Systèmes de spectrométrie gamma'),
+      product('Radiation Survey Meters', 'Radiamètres'),
+      product('Dosimetry Equipment', 'Équipements de dosimétrie'),
+      product('Radiation Monitoring Systems', 'Systèmes de surveillance radiologique'),
+      product('Scintillation Detectors', 'Détecteurs à scintillation'),
+      product('Nuclear Laboratory Instrumentation', 'Instrumentation de laboratoire nucléaire'),
+      product('Radiation Protection Equipment', 'Équipements de radioprotection'),
+      product('Shielding Solutions', 'Solutions de blindage'),
+      product('Radiation Measurement Systems', 'Systèmes de mesure des rayonnements'),
+    ],
+  },
 ];

@@ -52,8 +52,8 @@ export const ALL_DIVISIONS: readonly Division[] = [
     title: text('Équipements nucléaires & radioprotection', 'Nuclear Equipment & Radiation Protection'),
     shortTitle: text('Nucléaire', 'Nuclear'),
     tagline: text(
-      'Postes blindés, stockage, déchets, portes et écrans de radioprotection.',
-      'Shielded workstations, storage, waste, doors and radiation screens.',
+      'Postes blindés, stockage, portes et écrans plombés, détection et dosimétrie.',
+      'Shielded workstations, storage, lead-lined doors and screens, detection and dosimetry.',
     ),
     description: text(
       'Des équipements blindés au plomb pour manipuler, stocker et éliminer les sources radioactives et protéger le personnel — en médecine nucléaire, en radiopharmacie, en laboratoire de recherche et dans l’industrie nucléaire.',
@@ -70,23 +70,21 @@ export const ALL_DIVISIONS: readonly Division[] = [
     id: 'advanced-technologies',
     index: '04',
     accent: 'tech',
-    // Hidden for now: set to false (or remove) to bring the division and its 8 domains back.
-    hidden: true,
-    title: text('Microélectronique & technologies avancées', 'Microelectronics & Advanced Technologies'),
-    shortTitle: text('Microélectronique & Nucléaire', 'Microelectronics & Nuclear'),
+    title: text('Microélectronique', 'Microelectronics'),
+    shortTitle: text('Microélectronique', 'Microelectronics'),
     tagline: text(
-      'Microélectronique, nanotechnologies, photonique, matériaux, RF, magnétisme et nucléaire.',
-      'Microelectronics, nanotechnology, photonics, materials, RF, magnetism and nuclear.',
+      'Microélectronique, nanotechnologies, photonique, matériaux, RF et magnétisme.',
+      'Microelectronics, nanotechnology, photonics, materials, RF and magnetism.',
     ),
     description: text(
-      "Des solutions de fabrication, de mesure et de caractérisation pour les salles blanches, les laboratoires de semi-conducteurs, la photonique, les matériaux avancés, la RF, le magnétisme et les technologies nucléaires.",
-      'Fabrication, measurement and characterisation solutions for clean rooms, semiconductor labs, photonics, advanced materials, RF, magnetism and nuclear technologies.',
+      'Des solutions de fabrication, de mesure et de caractérisation pour les laboratoires de semi-conducteurs, la photonique, les essais thermiques, les matériaux avancés, la RF et le magnétisme.',
+      'Fabrication, measurement and characterisation solutions for semiconductor labs, photonics, thermal testing, advanced materials, RF and magnetism.',
     ),
     audiences: [
       text('Laboratoires de microélectronique', 'Microelectronics laboratories'),
       text('Centres de recherche semi-conducteurs', 'Semiconductor research centres'),
       text('Aéronautique & industrie de pointe', 'Aerospace & high-tech industry'),
-      text('Nucléaire & applications réglementées', 'Nuclear & regulated applications'),
+      text('Universités & centres de R&D', 'Universities & R&D centres'),
     ],
   },
 ];

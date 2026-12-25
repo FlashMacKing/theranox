@@ -26,8 +26,9 @@ import { DivisionPanelComponent } from './division-panel.component';
   `,
   styles: `
     .showcase { display: grid; gap: var(--space-7); }
-    .showcase__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); max-width: 1180px; width: 100%; margin-inline: auto; }
-    @media (max-width: 900px) { .showcase__grid { grid-template-columns: 1fr; } }
+    .showcase__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); width: 100%; margin-inline: auto; }
+    @media (max-width: 1160px) { .showcase__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .showcase__grid { grid-template-columns: minmax(0, 1fr); } }
   `,
 })
 export class DivisionsShowcaseComponent {
